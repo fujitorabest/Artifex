@@ -1,0 +1,1728 @@
+cat > /mnt/user-data/outputs/index.html << 'HTMLEOF'
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artifex — Clarity through design.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: 'Atelier';
+  src: url('fonts/Atelier.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+}
+:root {
+  --primary: #EFEFEF;
+  --secondary: #111111;
+  --accent: #FF9D00;
+  --bg: #EFEFEF;
+  --surface: #ffffff;
+  --surface2: #f5f5f5;
+  --text: #111111;
+  --text-muted: #666666;
+  --text-faint: #999999;
+  --border: #e0e0e0;
+  --border-strong: #cccccc;
+  --nav-bg: rgba(239,239,239,0.92);
+  --card-bg: #ffffff;
+  --footer-bg: #111111;
+  --footer-text: #EFEFEF;
+  --input-bg: #ffffff;
+  --transition: 0.35s cubic-bezier(0.4,0,0.2,1);
+  --fast: 0.18s cubic-bezier(0.4,0,0.2,1);
+}
+[data-theme="dark"] {
+  --bg: #0e0e0e;
+  --surface: #161616;
+  --surface2: #1e1e1e;
+  --text: #EFEFEF;
+  --text-muted: #aaaaaa;
+  --text-faint: #666666;
+  --border: #2a2a2a;
+  --border-strong: #3a3a3a;
+  --nav-bg: rgba(14,14,14,0.92);
+  --card-bg: #161616;
+  --footer-bg: #0a0a0a;
+  --footer-text: #EFEFEF;
+  --input-bg: #1e1e1e;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;transition:background var(--transition),color var(--transition);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+img{display:block;max-width:100%}
+input,textarea,select{font-family:inherit}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--nav-bg);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:background var(--transition)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:64px;max-width:1400px;margin:0 auto}
+.nav-logo{font-family:'Atelier',sans-serif;font-size:18px;font-weight:400;letter-spacing:0.08em;cursor:pointer;transition:opacity var(--fast);text-transform:lowercase}
+.nav-logo:hover{opacity:0.7}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;align-items:center;gap:36px}
+.nav-link{font-size:13px;font-weight:400;letter-spacing:0.04em;color:var(--text-muted);cursor:pointer;transition:color var(--fast);position:relative}
+.nav-link::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--accent);transition:width var(--transition)}
+.nav-link:hover,.nav-link.active{color:var(--text)}
+.nav-link:hover::after,.nav-link.active::after{width:100%}
+.nav-actions{display:flex;align-items:center;gap:16px}
+.theme-toggle{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--surface2);border:1px solid var(--border);color:var(--text-muted);transition:all var(--fast);cursor:pointer}
+.theme-toggle:hover{background:var(--border);color:var(--text)}
+.btn-primary{padding:10px 24px;background:var(--secondary);color:var(--primary);font-size:13px;font-weight:500;letter-spacing:0.06em;border-radius:2px;transition:all var(--fast);cursor:pointer;border:1px solid var(--secondary)}
+[data-theme="dark"] .btn-primary{background:var(--primary);color:var(--secondary);border-color:var(--primary)}
+.btn-primary:hover{background:var(--accent);border-color:var(--accent);color:#111}
+.btn-secondary{padding:10px 24px;background:transparent;color:var(--text);font-size:13px;font-weight:500;letter-spacing:0.06em;border-radius:2px;transition:all var(--fast);cursor:pointer;border:1px solid var(--border-strong)}
+.btn-secondary:hover{border-color:var(--text);background:var(--text);color:var(--bg)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{width:22px;height:1.5px;background:var(--text);transition:all var(--transition);display:block}
+.mobile-menu{display:none;position:fixed;top:64px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--border);padding:24px 40px;z-index:99;transform:translateY(-100%);transition:transform var(--transition)}
+.mobile-menu.open{transform:translateY(0)}
+.mobile-menu .nav-link{display:block;padding:12px 0;font-size:15px;border-bottom:1px solid var(--border)}
+
+/* PAGES */
+.page{display:none;min-height:100vh}
+.page.active{display:block}
+.page-content{padding-top:64px}
+
+/* SECTIONS */
+section{padding:100px 40px}
+.section-inner{max-width:1400px;margin:0 auto}
+.section-label{font-size:11px;font-weight:600;letter-spacing:0.14em;color:var(--accent);text-transform:uppercase;margin-bottom:16px}
+.section-title{font-size:clamp(28px,4vw,52px);font-weight:300;line-height:1.15;letter-spacing:-0.02em;margin-bottom:24px}
+.section-title strong{font-weight:600}
+.section-body{font-size:16px;color:var(--text-muted);max-width:560px;line-height:1.7}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:120px 40px 80px;position:relative;overflow:hidden}
+.hero-inner{max-width:1400px;margin:0 auto;width:100%;position:relative;z-index:2}
+.hero-eyebrow{font-size:11px;font-weight:600;letter-spacing:0.2em;color:var(--accent);text-transform:uppercase;margin-bottom:32px;display:flex;align-items:center;gap:12px}
+.hero-eyebrow::before{content:'';width:40px;height:1px;background:var(--accent)}
+.hero-headline{font-size:clamp(48px,8vw,120px);font-weight:300;line-height:1.0;letter-spacing:-0.04em;margin-bottom:0}
+.hero-headline .logo-word{display:block;font-weight:700;letter-spacing:-0.05em}
+.hero-headline .tagline-word{display:block;font-weight:200;color:var(--text-muted)}
+.hero-sub{font-size:clamp(15px,1.5vw,18px);color:var(--text-muted);max-width:480px;line-height:1.7;margin:40px 0 48px}
+.hero-ctas{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.hero-bg{position:absolute;top:0;right:0;bottom:0;width:45%;display:flex;align-items:center;justify-content:center;overflow:hidden;pointer-events:none}
+.hero-orb{width:600px;height:600px;border-radius:50%;background:radial-gradient(circle at 30% 30%, rgba(255,157,0,0.12), transparent 70%);animation:orbFloat 8s ease-in-out infinite}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px, transparent 1px),linear-gradient(90deg, var(--border) 1px, transparent 1px);background-size:80px 80px;opacity:0.4}
+@keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(20px,-30px) scale(1.05)}}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:0.1s}
+.reveal-delay-2{transition-delay:0.2s}
+.reveal-delay-3{transition-delay:0.3s}
+.reveal-delay-4{transition-delay:0.4s}
+
+/* MARQUEE */
+.marquee-section{padding:24px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden;background:var(--surface2)}
+.marquee-track{display:flex;gap:80px;white-space:nowrap;animation:marquee 25s linear infinite}
+.marquee-item{font-size:12px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-faint);flex-shrink:0}
+.marquee-item span{color:var(--accent);margin-right:8px}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* PORTFOLIO GRID */
+.portfolio-section{padding:100px 40px;background:var(--surface)}
+.portfolio-header{max-width:1400px;margin:0 auto 60px;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:24px}
+.portfolio-grid{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.p-card{border-radius:4px;overflow:hidden;cursor:pointer;transition:transform var(--transition);position:relative;background:var(--surface2)}
+.p-card:hover{transform:translateY(-4px)}
+.p-card:hover .p-overlay{opacity:1}
+.p-card-span-8{grid-column:span 8}
+.p-card-span-4{grid-column:span 4}
+.p-card-span-6{grid-column:span 6}
+.p-card-span-5{grid-column:span 5}
+.p-card-span-7{grid-column:span 7}
+.p-img{aspect-ratio:4/3;background:var(--surface2);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.p-img-inner{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-faint);position:relative}
+.p-overlay{position:absolute;inset:0;background:rgba(17,17,17,0.85);display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:24px;opacity:0;transition:opacity var(--transition)}
+.p-overlay-cat{font-size:10px;font-weight:600;letter-spacing:0.14em;color:var(--accent);text-transform:uppercase;margin-bottom:8px}
+.p-overlay-title{font-size:18px;font-weight:500;color:#fff;margin-bottom:8px}
+.p-overlay-desc{font-size:13px;color:rgba(255,255,255,0.6);line-height:1.5}
+.p-meta{padding:16px}
+.p-meta-cat{font-size:10px;font-weight:600;letter-spacing:0.12em;color:var(--accent);text-transform:uppercase;margin-bottom:4px}
+.p-meta-title{font-size:14px;font-weight:500}
+
+/* PINNED CARD */
+.p-card-pinned{grid-column:span 12}
+.p-card-pinned .p-img{aspect-ratio:21/8}
+.pin-badge{position:absolute;top:20px;left:20px;background:var(--accent);color:#111;font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:6px 12px;border-radius:2px;z-index:3}
+
+/* SERVICES */
+.services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);border:1px solid var(--border)}
+.service-card{background:var(--bg);padding:56px 48px;cursor:pointer;transition:background var(--transition);position:relative;overflow:hidden}
+.service-card::before{content:'';position:absolute;left:0;top:0;width:3px;height:0;background:var(--accent);transition:height var(--transition)}
+.service-card:hover::before{height:100%}
+.service-card:hover{background:var(--surface)}
+.service-num{font-size:11px;font-weight:600;letter-spacing:0.14em;color:var(--text-faint);margin-bottom:24px}
+.service-name{font-size:clamp(22px,2.5vw,32px);font-weight:300;margin-bottom:16px;letter-spacing:-0.01em}
+.service-desc{font-size:14px;color:var(--text-muted);line-height:1.7;margin-bottom:24px}
+.service-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
+.service-tag{font-size:11px;font-weight:500;letter-spacing:0.08em;border:1px solid var(--border-strong);padding:5px 12px;border-radius:2px;color:var(--text-muted)}
+.service-timeline{font-size:12px;color:var(--text-faint);display:flex;align-items:center;gap:8px}
+.service-timeline::before{content:'';width:24px;height:1px;background:var(--accent)}
+.service-arrow{position:absolute;bottom:48px;right:48px;width:40px;height:40px;border:1px solid var(--border-strong);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all var(--transition)}
+.service-card:hover .service-arrow{background:var(--accent);border-color:var(--accent)}
+
+/* AGENCY INTRO */
+.agency-section{padding:120px 40px;background:var(--secondary)}
+[data-theme="dark"] .agency-section{background:var(--surface2)}
+.agency-inner{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.agency-label{font-size:11px;font-weight:600;letter-spacing:0.14em;color:var(--accent);text-transform:uppercase;margin-bottom:24px}
+.agency-headline{font-size:clamp(28px,3.5vw,48px);font-weight:300;line-height:1.2;color:#EFEFEF;letter-spacing:-0.02em;margin-bottom:40px}
+[data-theme="dark"] .agency-headline{color:var(--text)}
+.agency-headline strong{font-weight:600}
+.agency-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,0.08);margin-top:48px}
+[data-theme="dark"] .agency-stats{background:var(--border)}
+.agency-stat{padding:32px;background:rgba(17,17,17,0.4)}
+[data-theme="dark"] .agency-stat{background:var(--surface)}
+.agency-stat-num{font-size:40px;font-weight:700;color:#EFEFEF;letter-spacing:-0.03em;margin-bottom:6px}
+[data-theme="dark"] .agency-stat-num{color:var(--text)}
+.agency-stat-num span{color:var(--accent)}
+.agency-stat-label{font-size:12px;color:rgba(239,239,239,0.5);font-weight:400;letter-spacing:0.04em}
+[data-theme="dark"] .agency-stat-label{color:var(--text-muted)}
+.agency-right p{font-size:16px;color:rgba(239,239,239,0.65);line-height:1.8;margin-bottom:24px}
+[data-theme="dark"] .agency-right p{color:var(--text-muted)}
+.agency-pillars{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+.agency-pillar{padding:24px;border:1px solid rgba(255,255,255,0.08);border-radius:2px}
+[data-theme="dark"] .agency-pillar{border-color:var(--border)}
+.agency-pillar-icon{font-size:20px;margin-bottom:12px}
+.agency-pillar-name{font-size:13px;font-weight:600;color:#EFEFEF;margin-bottom:6px;letter-spacing:0.02em}
+[data-theme="dark"] .agency-pillar-name{color:var(--text)}
+.agency-pillar-desc{font-size:12px;color:rgba(239,239,239,0.5);line-height:1.6}
+[data-theme="dark"] .agency-pillar-desc{color:var(--text-muted)}
+
+/* PRICING */
+.pricing-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:48px}
+.price-card{background:var(--card-bg);border:1px solid var(--border);padding:40px;border-radius:4px;transition:border-color var(--transition),transform var(--transition)}
+.price-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.price-badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);padding:4px 10px;border-radius:2px;margin-bottom:20px}
+.price-name{font-size:24px;font-weight:300;margin-bottom:12px;letter-spacing:-0.01em}
+.price-sub{font-size:14px;color:var(--text-muted);margin-bottom:24px;line-height:1.6}
+.price-items{list-style:none;margin-bottom:32px}
+.price-items li{font-size:13px;color:var(--text-muted);padding:8px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.price-items li::before{content:'→';color:var(--accent);font-size:11px;flex-shrink:0}
+.price-cta{font-size:13px;font-weight:600;color:var(--accent);letter-spacing:0.04em;display:flex;align-items:center;gap:8px;cursor:pointer;transition:gap var(--fast)}
+.price-cta:hover{gap:14px}
+.pricing-note{margin-top:40px;padding:24px;background:var(--surface2);border-left:3px solid var(--accent);font-size:14px;color:var(--text-muted);line-height:1.7}
+
+/* HOME CONTACT SECTION */
+.home-contact-section{padding:120px 40px;background:var(--secondary);position:relative;overflow:hidden}
+[data-theme="dark"] .home-contact-section{background:var(--surface2)}
+.home-contact-section::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,157,0,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,157,0,0.04) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+.home-contact-inner{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;position:relative;z-index:2}
+.home-contact-left{}
+.home-contact-label{font-size:11px;font-weight:600;letter-spacing:0.2em;color:var(--accent);text-transform:uppercase;margin-bottom:24px}
+.home-contact-headline{font-size:clamp(36px,4.5vw,64px);font-weight:300;line-height:1.1;letter-spacing:-0.03em;color:#EFEFEF;margin-bottom:24px}
+[data-theme="dark"] .home-contact-headline{color:var(--text)}
+.home-contact-headline strong{font-weight:700;display:block}
+.home-contact-sub{font-size:16px;color:rgba(239,239,239,0.55);line-height:1.7;margin-bottom:40px}
+[data-theme="dark"] .home-contact-sub{color:var(--text-muted)}
+.home-contact-info{display:flex;flex-direction:column;gap:20px}
+.home-contact-info-item{display:flex;align-items:center;gap:16px}
+.home-contact-info-icon{width:36px;height:36px;border:1px solid rgba(255,255,255,0.12);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--accent);flex-shrink:0}
+[data-theme="dark"] .home-contact-info-icon{border-color:var(--border)}
+.home-contact-info-text{font-size:14px;color:rgba(239,239,239,0.6)}
+[data-theme="dark"] .home-contact-info-text{color:var(--text-muted)}
+.home-contact-info-text a{color:rgba(239,239,239,0.6);transition:color var(--fast)}
+[data-theme="dark"] .home-contact-info-text a{color:var(--text-muted)}
+.home-contact-info-text a:hover{color:var(--accent)}
+.home-contact-right{}
+.home-contact-form-wrap{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:4px;padding:40px}
+[data-theme="dark"] .home-contact-form-wrap{background:var(--surface);border-color:var(--border)}
+.home-contact-form-title{font-size:18px;font-weight:500;color:#EFEFEF;margin-bottom:6px}
+[data-theme="dark"] .home-contact-form-title{color:var(--text)}
+.home-contact-form-sub{font-size:13px;color:rgba(239,239,239,0.45);margin-bottom:28px}
+[data-theme="dark"] .home-contact-form-sub{color:var(--text-muted)}
+
+/* CONTACT PAGE */
+.contact-page{padding-top:64px}
+.contact-page-hero{padding:120px 40px 80px;background:var(--secondary);position:relative;overflow:hidden}
+[data-theme="dark"] .contact-page-hero{background:var(--surface)}
+.contact-page-hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,157,0,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,157,0,0.04) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+.contact-page-inner{max-width:1400px;margin:0 auto;position:relative;z-index:2}
+.contact-page-hero-title{font-size:clamp(48px,7vw,100px);font-weight:300;letter-spacing:-0.04em;line-height:1.0;margin-bottom:24px;color:#EFEFEF}
+[data-theme="dark"] .contact-page-hero-title{color:var(--text)}
+.contact-page-hero-sub{font-size:17px;color:rgba(239,239,239,0.55);max-width:480px;line-height:1.7}
+[data-theme="dark"] .contact-page-hero-sub{color:var(--text-muted)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-top:80px}
+.contact-info-items{display:flex;flex-direction:column;gap:32px;margin-top:40px}
+.contact-info-item{display:flex;flex-direction:column;gap:6px}
+.contact-info-label{font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(239,239,239,0.35)}
+[data-theme="dark"] .contact-info-label{color:var(--text-faint)}
+.contact-info-value{font-size:16px;font-weight:500;color:#EFEFEF}
+[data-theme="dark"] .contact-info-value{color:var(--text)}
+.contact-info-value a{color:var(--accent);transition:opacity var(--fast)}
+.contact-info-value a:hover{opacity:0.7}
+.booking-box{margin-top:60px;padding:40px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:4px}
+[data-theme="dark"] .booking-box{background:var(--surface2);border-color:var(--border)}
+.booking-title{font-size:20px;font-weight:500;margin-bottom:12px;color:#EFEFEF}
+[data-theme="dark"] .booking-title{color:var(--text)}
+.booking-desc{font-size:14px;color:rgba(239,239,239,0.5);margin-bottom:24px;line-height:1.6}
+[data-theme="dark"] .booking-desc{color:var(--text-muted)}
+.booking-slots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px}
+.slot-btn{padding:12px;border:1px solid rgba(255,255,255,0.1);border-radius:2px;font-size:12px;font-weight:500;color:rgba(239,239,239,0.5);background:rgba(255,255,255,0.03);cursor:pointer;transition:all var(--fast);text-align:center}
+[data-theme="dark"] .slot-btn{border-color:var(--border);color:var(--text-muted);background:var(--bg)}
+.slot-btn:hover,.slot-btn.selected{border-color:var(--accent);color:var(--accent);background:rgba(255,157,0,0.07)}
+
+/* FORM - dark on hero bg for contact page */
+.contact-page-form-wrap{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:4px;padding:40px}
+[data-theme="dark"] .contact-page-form-wrap{background:var(--surface);border-color:var(--border)}
+.contact-form-inner-title{font-size:18px;font-weight:500;color:#EFEFEF;margin-bottom:6px}
+[data-theme="dark"] .contact-form-inner-title{color:var(--text)}
+.contact-form-inner-sub{font-size:13px;color:rgba(239,239,239,0.4);margin-bottom:28px}
+[data-theme="dark"] .contact-form-inner-sub{color:var(--text-muted)}
+
+/* FORM SHARED */
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.form-group{margin-bottom:16px}
+.form-label{display:block;font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px}
+.form-input,.form-textarea,.form-select{width:100%;padding:12px 16px;background:var(--input-bg);border:1px solid var(--border);border-radius:2px;font-size:14px;color:var(--text);transition:border-color var(--fast);outline:none}
+.form-input:focus,.form-textarea:focus,.form-select:focus{border-color:var(--accent)}
+.form-textarea{resize:vertical;min-height:120px}
+.form-select{cursor:pointer}
+.form-submit{width:100%;padding:16px;background:var(--secondary);color:var(--primary);font-size:13px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;border-radius:2px;transition:all var(--fast);cursor:pointer;border:none;margin-top:8px}
+[data-theme="dark"] .form-submit{background:var(--primary);color:var(--secondary)}
+.form-submit:hover{background:var(--accent);color:#111}
+
+/* Dark forms (used on dark-bg sections) */
+.dark-form .form-label{color:rgba(239,239,239,0.5)}
+[data-theme="dark"] .dark-form .form-label{color:var(--text-muted)}
+.dark-form .form-input,.dark-form .form-textarea,.dark-form .form-select{background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.1);color:#EFEFEF}
+[data-theme="dark"] .dark-form .form-input,[data-theme="dark"] .dark-form .form-textarea,[data-theme="dark"] .dark-form .form-select{background:var(--input-bg);border-color:var(--border);color:var(--text)}
+.dark-form .form-input::placeholder,.dark-form .form-textarea::placeholder{color:rgba(239,239,239,0.25)}
+[data-theme="dark"] .dark-form .form-input::placeholder,[data-theme="dark"] .dark-form .form-textarea::placeholder{color:var(--text-faint)}
+.dark-form .form-input:focus,.dark-form .form-textarea:focus,.dark-form .form-select:focus{border-color:var(--accent)}
+.dark-form .form-submit{background:var(--accent);color:#111;border:none}
+.dark-form .form-submit:hover{background:#fff;color:#111}
+.dark-form .form-select option{background:#1a1a1a;color:#EFEFEF}
+[data-theme="dark"] .dark-form .form-select option{background:var(--surface);color:var(--text)}
+
+/* FOOTER */
+footer{background:var(--footer-bg);color:var(--footer-text);padding:80px 40px 40px}
+.footer-inner{max-width:1400px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:60px}
+.footer-logo{font-size:20px;font-weight:700;letter-spacing:0.06em;margin-bottom:16px}
+.footer-logo span{color:var(--accent)}
+.footer-tagline{font-size:13px;color:rgba(239,239,239,0.4);line-height:1.7;max-width:260px}
+.footer-col-label{font-size:10px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:rgba(239,239,239,0.35);margin-bottom:20px}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-links li a,.footer-links li span{font-size:13px;color:rgba(239,239,239,0.55);cursor:pointer;transition:color var(--fast)}
+.footer-links li a:hover,.footer-links li span:hover{color:var(--accent)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.07);padding-top:32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.footer-copy{font-size:12px;color:rgba(239,239,239,0.25)}
+.footer-socials{display:flex;gap:24px}
+.footer-social{font-size:12px;color:rgba(239,239,239,0.35);cursor:pointer;transition:color var(--fast);letter-spacing:0.04em}
+.footer-social:hover{color:var(--accent)}
+
+/* ABOUT PAGE */
+.about-hero{min-height:70vh;display:flex;align-items:flex-end;padding:120px 40px 80px;background:var(--secondary);position:relative;overflow:hidden}
+[data-theme="dark"] .about-hero{background:var(--surface)}
+.about-hero-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,157,0,0.04) 1px, transparent 1px),linear-gradient(90deg, rgba(255,157,0,0.04) 1px, transparent 1px);background-size:60px 60px}
+.about-hero-inner{max-width:1400px;margin:0 auto;width:100%;position:relative;z-index:2}
+.about-hero-label{font-size:11px;font-weight:600;letter-spacing:0.2em;color:var(--accent);text-transform:uppercase;margin-bottom:24px}
+.about-hero-title{font-size:clamp(48px,7vw,100px);font-weight:300;color:#EFEFEF;letter-spacing:-0.04em;line-height:1.0;margin-bottom:32px}
+[data-theme="dark"] .about-hero-title{color:var(--text)}
+.about-hero-title strong{font-weight:700}
+.about-hero-sub{font-size:17px;color:rgba(239,239,239,0.55);max-width:560px;line-height:1.7}
+[data-theme="dark"] .about-hero-sub{color:var(--text-muted)}
+
+/* VALUES */
+.values-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);margin-top:64px}
+.value-card{padding:48px 32px;background:var(--bg)}
+.value-num{font-size:13px;font-weight:700;color:var(--accent);margin-bottom:20px;letter-spacing:0.04em}
+.value-name{font-size:20px;font-weight:500;margin-bottom:12px;letter-spacing:-0.01em}
+.value-desc{font-size:13px;color:var(--text-muted);line-height:1.7}
+
+/* TEAM */
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border);margin-top:64px}
+.team-card{background:var(--bg);overflow:hidden;transition:background var(--fast)}
+.team-card:hover{background:var(--surface)}
+.team-photo{aspect-ratio:4/5;background:var(--surface2);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.team-photo-placeholder{display:flex;flex-direction:column;align-items:center;gap:12px}
+.team-initials{width:64px;height:64px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600;color:var(--text-muted)}
+.team-placeholder-label{font-size:10px;font-weight:600;letter-spacing:0.1em;color:var(--text-faint);text-transform:uppercase}
+.team-info{padding:24px}
+.team-name{font-size:16px;font-weight:600;margin-bottom:4px}
+.team-role{font-size:12px;color:var(--accent);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px}
+.team-specialty{font-size:13px;color:var(--text-muted)}
+
+/* FAQ */
+.faq-list{margin-top:48px;max-width:860px}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-question{display:flex;align-items:center;justify-content:space-between;padding:24px 0;cursor:pointer;font-size:15px;font-weight:500;color:var(--text);transition:color var(--fast);gap:24px;text-align:left;width:100%}
+.faq-question:hover{color:var(--accent)}
+.faq-icon{width:32px;height:32px;flex-shrink:0;border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--text-muted);transition:all var(--transition)}
+.faq-item.open .faq-icon{transform:rotate(45deg);border-color:var(--accent);color:var(--accent)}
+.faq-answer{overflow:hidden;max-height:0;transition:max-height 0.4s ease}
+.faq-item.open .faq-answer{max-height:200px}
+.faq-answer-inner{padding:0 0 24px;font-size:14px;color:var(--text-muted);line-height:1.8}
+
+/* PORTFOLIO PAGE */
+.portfolio-page-hero{padding:140px 40px 80px;background:var(--bg)}
+.portfolio-page-inner{max-width:1400px;margin:0 auto}
+.portfolio-filter{display:flex;gap:4px;margin-bottom:48px;flex-wrap:wrap}
+.filter-btn{padding:8px 20px;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;border:1px solid var(--border);border-radius:2px;color:var(--text-muted);background:transparent;cursor:pointer;transition:all var(--fast)}
+.filter-btn:hover,.filter-btn.active{background:var(--secondary);color:var(--primary);border-color:var(--secondary)}
+[data-theme="dark"] .filter-btn:hover,[data-theme="dark"] .filter-btn.active{background:var(--primary);color:var(--secondary)}
+.masonry-grid{columns:3;gap:16px}
+.masonry-item{break-inside:avoid;margin-bottom:16px;cursor:pointer;overflow:hidden;border-radius:4px;background:var(--surface2);position:relative}
+.masonry-item:hover .p-overlay{opacity:1}
+.masonry-img{width:100%;display:block}
+.masonry-img-placeholder{width:100%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-faint);background:var(--surface2)}
+
+/* PROJECT DETAIL */
+.project-detail{padding-top:64px;display:none}
+.project-detail.active{display:block}
+.project-hero-img{width:100%;aspect-ratio:16/7;background:var(--surface2);display:flex;align-items:center;justify-content:center}
+.project-body{padding:80px 40px}
+.project-body-inner{max-width:1000px;margin:0 auto}
+.project-meta{display:flex;gap:48px;margin-bottom:60px;flex-wrap:wrap}
+.project-meta-item{display:flex;flex-direction:column;gap:6px}
+.project-meta-label{font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-faint)}
+.project-meta-value{font-size:14px;font-weight:500}
+.project-section{margin-bottom:60px}
+.project-section-label{font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.project-section-text{font-size:16px;color:var(--text-muted);line-height:1.8;max-width:700px}
+.project-mockups{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px}
+.mockup-placeholder{background:var(--surface2);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-faint)}
+.project-nav{display:flex;justify-content:space-between;padding:48px 0;border-top:1px solid var(--border);margin-top:60px}
+.project-nav-btn{display:flex;flex-direction:column;gap:6px;cursor:pointer;transition:color var(--fast)}
+.project-nav-btn:hover{color:var(--accent)}
+.project-nav-label{font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-faint)}
+.project-nav-title{font-size:16px;font-weight:500}
+
+/* SERVICES PAGE */
+.services-page{padding-top:64px}
+.services-page-hero{padding:120px 40px 80px;background:var(--bg)}
+.service-detail-section{padding:80px 40px;border-bottom:1px solid var(--border)}
+.service-detail-inner{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1fr 2fr;gap:80px}
+.service-detail-sidebar{position:sticky;top:100px;align-self:start}
+.service-detail-title{font-size:clamp(32px,4vw,56px);font-weight:300;letter-spacing:-0.03em;margin-bottom:16px}
+.service-detail-sub{font-size:16px;color:var(--text-muted);line-height:1.7;margin-bottom:32px}
+.service-detail-timeline{font-size:12px;font-weight:600;letter-spacing:0.1em;color:var(--accent);text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.service-detail-timeline::before{content:'';width:20px;height:1px;background:var(--accent)}
+.service-deliverables{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:40px}
+.deliverable-item{display:flex;align-items:flex-start;gap:12px;padding:16px;background:var(--surface2);border-radius:2px}
+.deliverable-icon{width:6px;height:6px;border-radius:50%;background:var(--accent);margin-top:6px;flex-shrink:0}
+.deliverable-text{font-size:13px;color:var(--text-muted);line-height:1.5}
+.process-steps{display:flex;flex-direction:column;gap:24px}
+.process-step{display:flex;gap:24px;align-items:flex-start}
+.process-step-num{width:32px;height:32px;border:1px solid var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--accent);flex-shrink:0}
+.process-step-body{padding-top:6px}
+.process-step-name{font-size:14px;font-weight:600;margin-bottom:6px}
+.process-step-desc{font-size:13px;color:var(--text-muted);line-height:1.6}
+.services-page-cta{padding:120px 40px;background:var(--secondary);text-align:center}
+[data-theme="dark"] .services-page-cta{background:var(--surface)}
+.services-page-cta h2{font-size:clamp(36px,5vw,64px);font-weight:300;color:#EFEFEF;letter-spacing:-0.03em;margin-bottom:32px}
+[data-theme="dark"] .services-page-cta h2{color:var(--text)}
+.services-page-cta h2 strong{font-weight:700}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .portfolio-grid{grid-template-columns:1fr 1fr}
+  .p-card-span-8,.p-card-span-4,.p-card-span-6,.p-card-span-5,.p-card-span-7{grid-column:span 2}
+  .p-card-pinned{grid-column:span 2}
+  .agency-inner,.contact-grid,.home-contact-inner,.service-detail-inner{grid-template-columns:1fr;gap:40px}
+  .services-grid,.pricing-grid,.values-grid{grid-template-columns:1fr 1fr}
+  .team-grid{grid-template-columns:1fr 1fr}
+  .masonry-grid{columns:2}
+  .footer-top{grid-template-columns:1fr 1fr;gap:40px}
+}
+@media(max-width:768px){
+  .nav-links,.nav-actions .btn-primary{display:none}
+  .hamburger{display:flex}
+  .mobile-menu{display:block}
+  section{padding:60px 24px}
+  .hero,.about-hero,.about-hero-inner,.portfolio-page-inner,.services-page-hero,.contact-page-hero,.contact-page-inner{padding-left:24px;padding-right:24px}
+  .nav-inner{padding:0 24px}
+  .hero-bg{display:none}
+  .services-grid,.pricing-grid{grid-template-columns:1fr}
+  .values-grid{grid-template-columns:1fr 1fr}
+  .team-grid{grid-template-columns:1fr 1fr}
+  .masonry-grid{columns:1}
+  .form-row{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr;gap:32px}
+  .project-mockups{grid-template-columns:1fr}
+  .service-deliverables{grid-template-columns:1fr}
+  .booking-slots{grid-template-columns:1fr}
+  .portfolio-header{flex-direction:column;align-items:flex-start}
+  .home-contact-section{padding:80px 24px}
+  .home-contact-form-wrap,.contact-page-form-wrap{padding:24px}
+}
+
+/* UTILITY */
+.accent{color:var(--accent)}
+.divider{height:1px;background:var(--border);margin:0}
+.text-center{text-align:center}
+.mt-64{margin-top:64px}
+.arrow-icon{display:inline-flex;align-items:center;font-size:16px;transition:transform var(--fast)}
+.btn-primary:hover .arrow-icon,.price-cta:hover .arrow-icon{transform:translateX(4px)}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="navigate('home')">ARTIF<span>E</span>X</div>
+    <div class="nav-links">
+      <span class="nav-link" data-page="home" onclick="navigate('home')">Home</span>
+      <span class="nav-link" data-page="about" onclick="navigate('about')">About</span>
+      <span class="nav-link" data-page="portfolio" onclick="navigate('portfolio')">Portfolio</span>
+      <span class="nav-link" data-page="services" onclick="navigate('services')">Services</span>
+      <span class="nav-link" data-page="contact" onclick="navigate('contact')">Contact</span>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle theme">
+        <span id="theme-icon">◐</span>
+      </button>
+      <button class="btn-primary" onclick="navigate('contact')">Book a Call</button>
+      <div class="hamburger" onclick="toggleMobile()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <span class="nav-link" onclick="navigate('home');toggleMobile()">Home</span>
+  <span class="nav-link" onclick="navigate('about');toggleMobile()">About</span>
+  <span class="nav-link" onclick="navigate('portfolio');toggleMobile()">Portfolio</span>
+  <span class="nav-link" onclick="navigate('services');toggleMobile()">Services</span>
+  <span class="nav-link" onclick="navigate('contact');toggleMobile()">Contact</span>
+</div>
+
+<!-- ====== HOME PAGE ====== -->
+<div class="page active" id="page-home">
+  <div class="page-content">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-grid"></div>
+      <div class="hero-inner">
+        <div class="hero-eyebrow reveal">International Design Studio · Est. 2020</div>
+        <h1 class="hero-headline">
+          <span class="logo-word reveal reveal-delay-1">ARTIFEX</span>
+          <span class="tagline-word reveal reveal-delay-2">Building identities<br>that last.</span>
+        </h1>
+        <p class="hero-sub reveal reveal-delay-3">Artifex creates brand identities, logos, packaging, and visual systems for ambitious businesses worldwide.</p>
+        <div class="hero-ctas reveal reveal-delay-4">
+          <button class="btn-primary" onclick="navigate('contact')">Book a Discovery Call <span class="arrow-icon">→</span></button>
+          <button class="btn-secondary" onclick="navigate('portfolio')">View Portfolio</button>
+        </div>
+      </div>
+      <div class="hero-bg"><div class="hero-orb"></div></div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee-section">
+      <div class="marquee-track" id="marquee-track">
+        <span class="marquee-item"><span>✦</span> Brand Identity</span>
+        <span class="marquee-item"><span>✦</span> Logo Design</span>
+        <span class="marquee-item"><span>✦</span> Packaging Design</span>
+        <span class="marquee-item"><span>✦</span> Poster Design</span>
+        <span class="marquee-item"><span>✦</span> Visual Systems</span>
+        <span class="marquee-item"><span>✦</span> Art Direction</span>
+        <span class="marquee-item"><span>✦</span> Clarity through design.</span>
+        <span class="marquee-item"><span>✦</span> Brand Identity</span>
+        <span class="marquee-item"><span>✦</span> Logo Design</span>
+        <span class="marquee-item"><span>✦</span> Packaging Design</span>
+        <span class="marquee-item"><span>✦</span> Poster Design</span>
+        <span class="marquee-item"><span>✦</span> Visual Systems</span>
+        <span class="marquee-item"><span>✦</span> Art Direction</span>
+        <span class="marquee-item"><span>✦</span> Clarity through design.</span>
+      </div>
+    </div>
+
+    <!-- FEATURED PORTFOLIO -->
+    <section class="portfolio-section" id="featured-portfolio">
+      <div class="portfolio-header">
+        <div>
+          <div class="section-label reveal">Selected Work</div>
+          <h2 class="section-title reveal"><strong>Featured</strong><br>Projects</h2>
+        </div>
+        <button class="btn-secondary reveal" onclick="navigate('portfolio')">All Projects →</button>
+      </div>
+      <div class="portfolio-grid" id="home-portfolio-grid">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- SERVICES PREVIEW -->
+    <section style="padding:100px 40px;background:var(--bg)">
+      <div class="section-inner">
+        <div class="section-label reveal">What We Do</div>
+        <h2 class="section-title reveal"><strong>Services</strong><br>built for results.</h2>
+        <p class="section-body reveal">Every service is crafted with intention — from the first brief to the final file.</p>
+        <div class="services-grid mt-64" style="margin-top:48px">
+          <div class="service-card reveal" onclick="navigate('services')">
+            <div class="service-num">01</div>
+            <div class="service-name">Brand Identity</div>
+            <div class="service-desc">Full-spectrum brand development — from strategy and positioning through to a complete visual system ready to deploy across all touchpoints.</div>
+            <div class="service-tags"><span class="service-tag">Strategy</span><span class="service-tag">Visual System</span><span class="service-tag">Guidelines</span><span class="service-tag">Assets</span></div>
+            <div class="service-timeline">6–10 weeks typical</div>
+            <div class="service-arrow">→</div>
+          </div>
+          <div class="service-card reveal reveal-delay-1" onclick="navigate('services')">
+            <div class="service-num">02</div>
+            <div class="service-name">Logo Design</div>
+            <div class="service-desc">A focused logo project with concept exploration, refinement, and final delivery of mark, wordmark, and variations in all required formats.</div>
+            <div class="service-tags"><span class="service-tag">Concepts</span><span class="service-tag">Refinement</span><span class="service-tag">All Formats</span><span class="service-tag">Usage Guide</span></div>
+            <div class="service-timeline">3–5 weeks typical</div>
+            <div class="service-arrow">→</div>
+          </div>
+          <div class="service-card reveal reveal-delay-2" onclick="navigate('services')">
+            <div class="service-num">03</div>
+            <div class="service-name">Packaging Design</div>
+            <div class="service-desc">Structural and visual packaging design that performs on shelf and translates the brand into tactile, three-dimensional form.</div>
+            <div class="service-tags"><span class="service-tag">Structural</span><span class="service-tag">Print-Ready</span><span class="service-tag">Dieline</span><span class="service-tag">Mockups</span></div>
+            <div class="service-timeline">4–8 weeks typical</div>
+            <div class="service-arrow">→</div>
+          </div>
+          <div class="service-card reveal reveal-delay-3" onclick="navigate('services')">
+            <div class="service-num">04</div>
+            <div class="service-name">Poster Design</div>
+            <div class="service-desc">Editorial and commercial poster work with a strong typographic and compositional point of view — made to stop, hold, and communicate.</div>
+            <div class="service-tags"><span class="service-tag">Editorial</span><span class="service-tag">Commercial</span><span class="service-tag">Print-Ready</span><span class="service-tag">Series</span></div>
+            <div class="service-timeline">1–3 weeks typical</div>
+            <div class="service-arrow">→</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AGENCY INTRO -->
+    <section class="agency-section" style="padding:120px 40px">
+      <div class="agency-inner">
+        <div>
+          <div class="agency-label reveal">The Studio</div>
+          <h2 class="agency-headline reveal"><strong>Six designers.</strong><br>One clear vision.</h2>
+          <div class="agency-stats reveal">
+            <div class="agency-stat"><div class="agency-stat-num">6<span>+</span></div><div class="agency-stat-label">Specialisms</div></div>
+            <div class="agency-stat"><div class="agency-stat-num">1<span>yr</span></div><div class="agency-stat-label">Studio Age</div></div>
+            <div class="agency-stat"><div class="agency-stat-num">0<span>+</span></div><div class="agency-stat-label">Projects Delivered</div></div>
+            <div class="agency-stat"><div class="agency-stat-num">0<span>+</span></div><div class="agency-stat-label">Countries Served</div></div>
+          </div>
+        </div>
+        <div class="agency-right reveal reveal-delay-2">
+          <p>Artifex was built on a simple premise: better design comes from collaboration. Six designers, each with a distinct speciality, working together to produce outcomes that none could achieve alone.</p>
+          <p>Where most studios juggle breadth, Artifex maintains depth — every project is led by the designer whose expertise matches the challenge, supported by the full team.</p>
+          <div class="agency-pillars">
+            <div class="agency-pillar"><div class="agency-pillar-icon">⬡</div><div class="agency-pillar-name">Collaborative</div><div class="agency-pillar-desc">Every project draws on the full team's thinking.</div></div>
+            <div class="agency-pillar"><div class="agency-pillar-icon">◎</div><div class="agency-pillar-name">Specialised</div><div class="agency-pillar-desc">Matched expertise for every project type.</div></div>
+            <div class="agency-pillar"><div class="agency-pillar-icon">▣</div><div class="agency-pillar-name">Consistent</div><div class="agency-pillar-desc">Reliable quality, every delivery, every time.</div></div>
+            <div class="agency-pillar"><div class="agency-pillar-icon">◈</div><div class="agency-pillar-name">Clear</div><div class="agency-pillar-desc">Open communication from brief to handoff.</div></div>
+          </div>
+          <div style="margin-top:40px">
+            <button class="btn-secondary" onclick="navigate('about')" style="border-color:rgba(255,255,255,0.25);color:#EFEFEF">Meet the Team →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section style="padding:100px 40px;background:var(--bg)">
+      <div class="section-inner">
+        <div class="section-label reveal">Investment</div>
+        <h2 class="section-title reveal"><strong>Transparent</strong><br>pricing framework.</h2>
+        <p class="section-body reveal">Every project is unique. Scope, deliverables, and timeline all shape the final investment — so every quote is custom-built around your goals.</p>
+        <div class="pricing-grid" style="margin-top:48px">
+          <div class="price-card reveal">
+            <div class="price-badge">Starter</div>
+            <div class="price-name">Logo Package</div>
+            <div class="price-sub">Focused logo work for emerging brands and early-stage businesses ready to make a strong first impression.</div>
+            <ul class="price-items"><li>3 initial concepts</li><li>2 rounds of refinement</li><li>All format deliverables</li><li>Basic usage guide</li></ul>
+            <div class="price-cta" onclick="navigate('contact')">Get a quote <span class="arrow-icon">→</span></div>
+          </div>
+          <div class="price-card reveal reveal-delay-1">
+            <div class="price-badge">Comprehensive</div>
+            <div class="price-name">Brand Identity</div>
+            <div class="price-sub">Complete visual identity systems for businesses ready to build something that lasts — from mark to full brand guidelines.</div>
+            <ul class="price-items"><li>Brand strategy workshop</li><li>Logo + full mark system</li><li>Typography & colour system</li><li>Brand guidelines document</li><li>Full asset library</li></ul>
+            <div class="price-cta" onclick="navigate('contact')">Get a quote <span class="arrow-icon">→</span></div>
+          </div>
+          <div class="price-card reveal reveal-delay-2">
+            <div class="price-badge">Bespoke</div>
+            <div class="price-name">Packaging Design</div>
+            <div class="price-sub">Structural and visual packaging built to perform on shelf, in hand, and wherever your product meets your audience.</div>
+            <ul class="price-items"><li>Structural design & dieline</li><li>Visual identity application</li><li>Print-ready artwork</li><li>Physical mockups</li></ul>
+            <div class="price-cta" onclick="navigate('contact')">Get a quote <span class="arrow-icon">→</span></div>
+          </div>
+          <div class="price-card reveal reveal-delay-3">
+            <div class="price-badge">Flexible</div>
+            <div class="price-name">Poster Design</div>
+            <div class="price-sub">Editorial and commercial poster work designed with a sharp compositional point of view and print-ready precision.</div>
+            <ul class="price-items"><li>Concept exploration</li><li>Single or series</li><li>Print-ready files</li><li>Digital formats included</li></ul>
+            <div class="price-cta" onclick="navigate('contact')">Get a quote <span class="arrow-icon">→</span></div>
+          </div>
+        </div>
+        <div class="pricing-note reveal"><strong>Custom quotes, always.</strong> Every project receives a tailored proposal based on specific goals, deliverables, and timeline. Reach out to start the conversation.</div>
+      </div>
+    </section>
+
+    <!-- HOME CONTACT SECTION -->
+    <section class="home-contact-section">
+      <div class="home-contact-inner">
+        <div class="home-contact-left reveal">
+          <div class="home-contact-label">Ready?</div>
+          <h2 class="home-contact-headline">Let's Build<br><strong>Something Great.</strong></h2>
+          <p class="home-contact-sub">Whether you have a fully formed brief or just a feeling — Artifex is ready to listen and begin. Fill out the form or reach us directly.</p>
+          <div class="home-contact-info">
+            <div class="home-contact-info-item">
+              <div class="home-contact-info-icon">✉</div>
+              <div class="home-contact-info-text"><a href="mailto:artifexdesignagency@gmail.com">ArtifexDesignAgency@gmail.com</a></div>
+            </div>
+            <div class="home-contact-info-item">
+              <div class="home-contact-info-icon">◎</div>
+              <div class="home-contact-info-text"><a href="https://www.instagram.com/artifex_design_agency/" target="_blank">@Artifex_Design_Agency</a></div>
+            </div>
+            <div class="home-contact-info-item">
+              <div class="home-contact-info-icon">✆</div>
+              <div class="home-contact-info-text">+374 98181818</div>
+              <div class="home-contact-info-text">+374 33222071</div>
+            </div>
+          </div>
+        </div>
+        <div class="home-contact-right reveal reveal-delay-2">
+          <div class="home-contact-form-wrap">
+            <div class="home-contact-form-title">Send a Message</div>
+            <div class="home-contact-form-sub">We respond to every inquiry within 24 hours.</div>
+            <div class="dark-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Name</label>
+                  <input type="text" class="form-input" placeholder="Your name">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Company</label>
+                  <input type="text" class="form-input" placeholder="Company or brand">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-input" placeholder="name@company.com">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Project Type</label>
+                <select class="form-select form-input">
+                  <option value="">Select a service</option>
+                  <option>Brand Identity</option>
+                  <option>Logo Design</option>
+                  <option>Packaging Design</option>
+                  <option>Poster Design</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Message</label>
+                <textarea class="form-textarea" placeholder="Tell us about your project…"></textarea>
+              </div>
+              <button class="form-submit" onclick="showToast('Message sent! Artifex will be in touch within 24 hours.')">Send Message →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div>
+            <div class="footer-logo">ARTIF<span>E</span>X</div>
+            <div class="footer-tagline">Clarity through design. A multidisciplinary studio of six, building identities that last for businesses worldwide.</div>
+          </div>
+          <div>
+            <div class="footer-col-label">Navigate</div>
+            <ul class="footer-links">
+              <li><span onclick="navigate('home')">Home</span></li>
+              <li><span onclick="navigate('about')">About</span></li>
+              <li><span onclick="navigate('portfolio')">Portfolio</span></li>
+              <li><span onclick="navigate('services')">Services</span></li>
+              <li><span onclick="navigate('contact')">Contact</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-col-label">Services</div>
+            <ul class="footer-links">
+              <li><span onclick="navigate('services')">Brand Identity</span></li>
+              <li><span onclick="navigate('services')">Logo Design</span></li>
+              <li><span onclick="navigate('services')">Packaging Design</span></li>
+              <li><span onclick="navigate('services')">Poster Design</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-col-label">Connect</div>
+            <ul class="footer-links">
+              <li><a href="mailto:artifexdesignagency@gmail.com">ArtifexDesignAgency@gmail.com</a></li>
+              <li><a href="https://www.instagram.com/artifex_design_agency" target="_blank">@Artifex_Design_Agency</a></li>
+              <li><a href="https://www.behance.net/artifexdesign3" target="_blank">Behance</a></li>
+              <li><span>+374 98181818</span><span>+374 33222071</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <div class="footer-copy">© 2026 Artifex Design Studio. All rights reserved.</div>
+          <div class="footer-socials">
+            <a href="https://www.instagram.com/artifex_design_agency" target="_blank" class="footer-social">Instagram</a>
+            <a href="https://www.behance.net/artifexdesign3" target="_blank" class="footer-social">Behance</a>
+            <a href="mailto:artifexdesignagency@gmail.com" class="footer-social">Email</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+</div>
+
+<!-- ====== ABOUT PAGE ====== -->
+<div class="page" id="page-about">
+  <div class="page-content">
+
+    <div class="about-hero">
+      <div class="about-hero-bg"></div>
+      <div class="about-hero-inner">
+        <div class="about-hero-label">The Studio</div>
+        <h1 class="about-hero-title">About<br><strong>Artifex</strong></h1>
+        <p class="about-hero-sub">A multidisciplinary design studio built on collaboration, craft, and the belief that great design communicates before a single word is read.</p>
+      </div>
+    </div>
+
+    <!-- STORY -->
+    <section style="padding:100px 40px">
+      <div class="section-inner" style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start">
+        <div>
+          <div class="section-label reveal">Our Story</div>
+          <h2 class="section-title reveal"><strong>Built for</strong><br>collaboration.</h2>
+        </div>
+        <div>
+          <p class="reveal" style="font-size:16px;color:var(--text-muted);line-height:1.8;margin-bottom:20px">Artifex began with a conversation between six designers who had each spent years working in isolation — good at their craft, but aware of how much more was possible with the right people around them.</p>
+          <p class="reveal reveal-delay-1" style="font-size:16px;color:var(--text-muted);line-height:1.8;margin-bottom:20px">The studio was founded to answer a simple question: what happens when designers with complementary strengths stop working in silos and start working as a unit? The answer became Artifex — a studio where every project benefits from six perspectives, but arrives with a single clear voice.</p>
+          <p class="reveal reveal-delay-2" style="font-size:16px;color:var(--text-muted);line-height:1.8">Today, Artifex works with startups, small businesses, tech companies, agencies, personal brands, and growing businesses worldwide — bringing the same collaborative rigour to a challenger brand as to an established market leader.</p>
+        </div>
+      </div>
+
+      <!-- VALUES -->
+      <div class="section-inner" style="margin-top:80px">
+        <div class="section-label reveal">What We Stand For</div>
+        <h2 class="section-title reveal"><strong>Core</strong> values.</h2>
+        <div class="values-grid">
+          <div class="value-card reveal"><div class="value-num">01</div><div class="value-name">Quality First</div><div class="value-desc">We refuse to ship anything we wouldn't be proud to put our name on. Every file is checked, every detail considered, every decision justified.</div></div>
+          <div class="value-card reveal reveal-delay-1"><div class="value-num">02</div><div class="value-name">Clear Communication</div><div class="value-desc">Clients should never feel out of the loop. We update proactively, ask before assuming, and make feedback genuinely easy to give.</div></div>
+          <div class="value-card reveal reveal-delay-2"><div class="value-num">03</div><div class="value-name">Strategic Thinking</div><div class="value-desc">Design without strategy is decoration. Every Artifex project begins with understanding the business, the audience, and the goal.</div></div>
+          <div class="value-card reveal reveal-delay-3"><div class="value-num">04</div><div class="value-name">Attention to Detail</div><div class="value-desc">The difference between good and great lives in the specifics. We sweat the details — because that's exactly what our clients are paying for.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAM -->
+    <section style="padding:0 40px 100px;background:var(--surface)">
+      <div class="section-inner">
+        <div class="section-label reveal">The People</div>
+        <h2 class="section-title reveal"><strong>Six designers.</strong><br>Every speciality covered.</h2>
+        <div class="team-grid">
+          <div class="team-card reveal"><div class="team-photo"><div class="team-photo-placeholder"><div class="team-initials">AN</div><div class="team-placeholder-label">Photo Placeholder</div></div></div><div class="team-info"><div class="team-name">Anto Osko</div><div class="team-role">Creative Director</div><div class="team-specialty">Brand strategy, art direction, and holistic identity systems.</div></div></div>
+          <div class="team-card reveal reveal-delay-1"><div class="team-photo"><div class="team-photo-placeholder"><div class="team-initials">LH</div><div class="team-placeholder-label">Photo Placeholder</div></div></div><div class="team-info"><div class="team-name">Yervant Shakelian</div><div class="team-role">Logo Designer</div><div class="team-specialty">Mark-making, symbol design, and logomark systems.</div></div></div>
+          <div class="team-card reveal reveal-delay-2"><div class="team-photo"><div class="team-photo-placeholder"><div class="team-initials">KP</div><div class="team-placeholder-label">Photo Placeholder</div></div></div><div class="team-info"><div class="team-name">Dikran Boudakian</div><div class="team-role">Typography Lead</div><div class="team-specialty">Type selection, type design, and typographic systems.</div></div></div>
+          <div class="team-card reveal"><div class="team-photo"><div class="team-photo-placeholder"><div class="team-initials">MR</div><div class="team-placeholder-label">Photo Placeholder</div></div></div><div class="team-info"><div class="team-name">Serouj Der Sarkissian</div><div class="team-role">Packaging Designer</div><div class="team-specialty">Structural packaging, FMCG, dieline and print production.</div></div></div>
+          <div class="team-card reveal reveal-delay-1"><div class="team-photo"><div class="team-photo-placeholder"><div class="team-initials">SC</div><div class="team-placeholder-label">Photo Placeholder</div></div></div><div class="team-info"><div class="team-name">Greg Kazanjian</div><div class="team-role">Poster & Print Designer</div><div class="team-specialty">Editorial design, poster series, and print communication.</div></div></div>
+          <div class="team-card reveal reveal-delay-2"><div class="team-photo"><div class="team-photo-placeholder"><div class="team-initials">JL</div><div class="team-placeholder-label">Photo Placeholder</div></div></div><div class="team-info"><div class="team-name">David Arpajian</div><div class="team-role">Brand Identity Designer</div><div class="team-specialty">Identity systems, colour theory, and brand guidelines.</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISION + FAQ -->
+    <section style="padding:100px 40px">
+      <div class="section-inner" style="display:grid;grid-template-columns:1fr 1fr;gap:80px">
+        <div>
+          <div class="section-label reveal">Looking Ahead</div>
+          <h2 class="section-title reveal"><strong>Future</strong><br>vision.</h2>
+          <p class="section-body reveal" style="max-width:none">Artifex is expanding. Over the coming years, the studio will grow into motion design, UI/UX design, and additional creative services — extending the same collaborative model into every touchpoint of a brand's visual world.</p>
+          <div style="margin-top:32px;display:flex;flex-direction:column;gap:12px">
+            <div class="reveal" style="display:flex;align-items:center;gap:12px;font-size:14px;color:var(--text-muted)"><span style="color:var(--accent)">→</span> Motion Design</div>
+            <div class="reveal reveal-delay-1" style="display:flex;align-items:center;gap:12px;font-size:14px;color:var(--text-muted)"><span style="color:var(--accent)">→</span> UI/UX Design</div>
+            <div class="reveal reveal-delay-2" style="display:flex;align-items:center;gap:12px;font-size:14px;color:var(--text-muted)"><span style="color:var(--accent)">→</span> Additional Creative Services</div>
+          </div>
+        </div>
+        <div>
+          <div class="section-label reveal">FAQ</div>
+          <div class="faq-list">
+            <div class="faq-item">
+              <button class="faq-question" onclick="toggleFaq(this)">Why choose Artifex? <div class="faq-icon">+</div></button>
+              <div class="faq-answer"><div class="faq-answer-inner">Artifex offers the depth of a specialist studio and the breadth of a full creative team. Six designers, six specialisms, one coordinated outcome. Clients get more thinking, more rigour, and more creative range than a single freelancer — with none of the bloat of a large agency.</div></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-question" onclick="toggleFaq(this)">How does the design process work? <div class="faq-icon">+</div></button>
+              <div class="faq-answer"><div class="faq-answer-inner">Every project starts with a discovery session — a structured conversation about goals, audience, and context. From there, we move through strategy, concept, refinement, and delivery. Clients are involved at every key stage, with clear feedback loops built in throughout.</div></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-question" onclick="toggleFaq(this)">Do you work internationally? <div class="faq-icon">+</div></button>
+              <div class="faq-answer"><div class="faq-answer-inner">Absolutely. Artifex works with clients across 30+ countries. The studio operates entirely remotely, with structured processes that make international collaboration smooth, efficient, and transparent — regardless of timezone.</div></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-question" onclick="toggleFaq(this)">How long does a project take? <div class="faq-icon">+</div></button>
+              <div class="faq-answer"><div class="faq-answer-inner">Timelines vary by scope. A focused logo project typically runs 3–5 weeks. A full brand identity is typically 6–10 weeks. Packaging and poster projects vary from 1–8 weeks depending on complexity. Every proposal includes a clear timeline with key milestones.</div></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-question" onclick="toggleFaq(this)">Can Artifex handle large-scale branding? <div class="faq-icon">+</div></button>
+              <div class="faq-answer"><div class="faq-answer-inner">Yes. Artifex is structured for larger projects, with multiple designers able to contribute simultaneously. The studio has delivered comprehensive brand systems for companies with complex needs — from multi-product packaging suites to international identity rollouts.</div></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-question" onclick="toggleFaq(this)">Do you offer retainers? <div class="faq-icon">+</div></button>
+              <div class="faq-answer"><div class="faq-answer-inner">Yes. For clients with ongoing design needs, Artifex offers retainer arrangements that provide a defined monthly capacity at a preferential rate. Retainers are available across all service areas. Get in touch to discuss how a retainer structure could work for your business.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div><div class="footer-logo">ARTIF<span>E</span>X</div><div class="footer-tagline">Clarity through design.</div></div>
+          <div><div class="footer-col-label">Navigate</div><ul class="footer-links"><li><span onclick="navigate('home')">Home</span></li><li><span onclick="navigate('portfolio')">Portfolio</span></li><li><span onclick="navigate('services')">Services</span></li><li><span onclick="navigate('contact')">Contact</span></li></ul></div>
+          <div><div class="footer-col-label">Contact</div><ul class="footer-links"><li><a href="mailto:artifexdesignagency@gmail.com">ArtifexDesignAgency@gmail.com</a></li><li><span>@Artifex_Design_Agency</span></li><li><span>+374 98181818</span><span>+374 33222071</span></li></ul></div>
+          <div><div class="footer-col-label">Social</div><ul class="footer-links"><li><a href="https://www.instagram.com/artifex_design_agency" target="_blank">Instagram</a></li><li><a href="https://www.behance.net/artifexdesign3" target="_blank">Behance</a></li></ul></div>
+        </div>
+        <div class="footer-bottom"><div class="footer-copy">© 2026 Artifex Design Studio.</div></div>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- ====== PORTFOLIO PAGE ====== -->
+<div class="page" id="page-portfolio">
+  <div class="page-content">
+
+    <!-- PROJECT DETAIL VIEW -->
+    <div id="project-detail-view" class="project-detail">
+      <div class="project-hero-img" id="project-hero-img"></div>
+      <div class="project-body">
+        <div class="project-body-inner">
+          <div style="margin-bottom:40px">
+            <div class="section-label" id="detail-cat">Category</div>
+            <h1 style="font-size:clamp(32px,5vw,64px);font-weight:300;letter-spacing:-0.03em;margin-bottom:8px" id="detail-title">Project Name</h1>
+            <p style="font-size:16px;color:var(--text-muted)" id="detail-summary">Summary</p>
+          </div>
+          <div class="project-meta" id="detail-meta"></div>
+          <div class="project-section">
+            <div class="project-section-label">The Challenge</div>
+            <p class="project-section-text" id="detail-challenge">Challenge text.</p>
+          </div>
+          <div class="project-section">
+            <div class="project-section-label">The Solution</div>
+            <p class="project-section-text" id="detail-solution">Solution text.</p>
+          </div>
+          <div class="project-section">
+            <div class="project-section-label">Results</div>
+            <p class="project-section-text" id="detail-results">Results text.</p>
+          </div>
+          <a id="detail-behance" href="#" target="_blank" style=
+              "display:inline-flex;
+              align-items:center;
+              gap:10px;
+              margin-top:32px;
+              padding:12px 24px;
+              border:1px solid var(--border-strong);
+              border-radius:2px;
+              font-size:13px;
+              font-weight:600;
+              letter-spacing:0.06em;
+              color:var(--text);
+              transition:all 0.18s cubic-bezier(0.4,0,0.2,1);
+              text-decoration:none;"
+            onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'"
+            onmouseout="this.style.borderColor='var(--border-strong)';this.style.color='var(--text)'">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 3.211 3.483 3.312 4.588 2.029H23.726zm-7.726-3h3.457c-.136-1.547-1.08-2.245-1.73-2.245-.65 0-1.593.698-1.727 2.245zM7.435 5H1v14h6.668c3.151 0 5.483-1.385 5.483-4.533 0-1.874-1.043-3.073-2.629-3.498 1.088-.531 1.795-1.478 1.795-2.952C12.317 5.985 10.47 5 7.435 5zm-3.06 2.261h2.927c1.16 0 2.149.414 2.149 1.74 0 1.275-.885 1.781-2.027 1.781H4.375V7.261zm0 9.477V12.6h3.152c1.317 0 2.354.532 2.354 2.028 0 1.466-1.023 2.11-2.407 2.11H4.375z"/></svg>
+            View on Behance
+          </a>
+          <div class="project-mockups" id="detail-mockups"></div>
+          <div class="project-nav">
+            <div class="project-nav-btn" onclick="closeProject()">
+              <div class="project-nav-label">← Back</div>
+              <div class="project-nav-title">All Projects</div>
+            </div>
+            <div class="project-nav-btn" onclick="navigate('contact')">
+              <div class="project-nav-label">Next Step →</div>
+              <div class="project-nav-title">Start Your Project</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PORTFOLIO LIST VIEW -->
+    <div id="portfolio-list-view">
+      <div class="portfolio-page-hero">
+        <div class="portfolio-page-inner">
+          <div class="section-label reveal">Our Work</div>
+          <h1 style="font-size:clamp(48px,7vw,100px);font-weight:300;letter-spacing:-0.04em;line-height:1.0;margin-bottom:32px" class="reveal"><strong>Portfolio</strong><br><span style="color:var(--text-muted)">Selected projects.</span></h1>
+          <p style="font-size:16px;color:var(--text-muted);max-width:480px;line-height:1.7" class="reveal">Every project in the Artifex portfolio represents a genuine design challenge worth solving.</p>
+          <div class="portfolio-filter reveal" style="margin-top:48px" id="filter-container">
+            <button class="filter-btn active" onclick="filterPortfolio('all',this)">All</button>
+            <button class="filter-btn" onclick="filterPortfolio('Brand Identity',this)">Brand Identity</button>
+            <button class="filter-btn" onclick="filterPortfolio('Logo Design',this)">Logo Design</button>
+            <button class="filter-btn" onclick="filterPortfolio('Packaging Design',this)">Packaging</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="padding:0 40px 100px">
+        <div class="portfolio-page-inner">
+          <div class="masonry-grid" id="masonry-grid"></div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="footer-inner">
+          <div class="footer-top">
+            <div><div class="footer-logo">ARTIF<span>E</span>X</div><div class="footer-tagline">Clarity through design.</div></div>
+            <div><div class="footer-col-label">Navigate</div><ul class="footer-links"><li><span onclick="navigate('home')">Home</span></li><li><span onclick="navigate('about')">About</span></li><li><span onclick="navigate('services')">Services</span></li><li><span onclick="navigate('contact')">Contact</span></li></ul></div>
+            <div><div class="footer-col-label">Contact</div><ul class="footer-links"><li><a href="mailto:artifexdesignagency@gmail.com">ArtifexDesignAgency@gmail.com</a></li><li><span>@Artifex_Design_Agency</span></li></ul></div>
+            <div><div class="footer-col-label">Social</div><ul class="footer-links"><li><a href="https://www.instagram.com/artifex_design_agency" target="_blank">Instagram</a></li><li><a href="https://www.behance.net/artifexdesign3" target="_blank">Behance</a></li></ul></div>
+          </div>
+          <div class="footer-bottom"><div class="footer-copy">© 2026 Artifex Design Studio.</div></div>
+        </div>
+      </footer>
+    </div>
+
+  </div>
+</div>
+
+<!-- ====== SERVICES PAGE ====== -->
+<div class="page" id="page-services">
+  <div class="page-content">
+    <div class="services-page-hero">
+      <div style="max-width:1400px;margin:0 auto">
+        <div class="section-label reveal">What We Offer</div>
+        <h1 style="font-size:clamp(48px,7vw,100px);font-weight:300;letter-spacing:-0.04em;line-height:1.0;margin-bottom:24px" class="reveal"><strong>Services</strong></h1>
+        <p style="font-size:18px;color:var(--text-muted);max-width:560px;line-height:1.7" class="reveal">Four core disciplines. One consistent standard of quality.</p>
+      </div>
+    </div>
+
+    <!-- SERVICE 01: BRAND IDENTITY -->
+    <div class="service-detail-section">
+      <div class="service-detail-inner">
+        <div class="service-detail-sidebar">
+          <div class="service-num" style="font-size:11px;font-weight:600;letter-spacing:0.14em;color:var(--text-faint);margin-bottom:16px">01</div>
+          <div class="service-detail-title">Brand Identity</div>
+          <div class="service-detail-sub">The complete visual language of a brand — strategy, mark, type, colour, and the guidelines to deploy them consistently everywhere.</div>
+          <div class="service-detail-timeline">6–10 weeks</div>
+          <div style="margin-top:32px"><button class="btn-primary" onclick="navigate('contact')">Start a Project →</button></div>
+        </div>
+        <div>
+          <div style="margin-bottom:40px">
+            <div class="section-label">Deliverables</div>
+            <div class="service-deliverables">
+              <div class="deliverable-item"><div class="deliverable-icon"></div><div class="deliverable-text">Brand strategy document</div></div>
+              <div class="deliverable-item"><div class="deliverable-icon"></div><div class="deliverable-text">Logo mark + wordmark system</div></div>
+              <div class="deliverable-item"><div class="deliverable-icon"></div><div class="deliverable-text">Typography system</div></div>
+              <div class="deliverable-item"><div class="deliverable-icon"></div><div class="deliverable-text">Colour palette + usage rules</div></div>
+              <div class="deliverable-item"><div class="deliverable-icon"></div><div class="deliverable-text">Iconography set</div></div>
+              <div class="deliverable-item"><div class="deliverable-icon"></div><div class="deliverable-text">Brand guidelines PDF</div></div>
+              <div class="deliverable-item"><div class="deliverable-icon"></div><div class="deliverable-text">Full asset library (all formats)</div></div>
+              <div class="deliverable-item"><div class="deliverable-icon"></div><div class="deliverable-text">Application mockups</div></div>
+            </div>
+          </div>
+          <div class="section-label">Process</div>
+          <div class="process-steps">
+            <div class="process-step"><div class="process-step-num">1</div><div class="process-step-body"><div class="process-step-name">Discovery</div><div class="process-step-desc">A structured workshop to understand your business, audience, competitors, and goals.</div></div></div>
+            <div class="process-step"><div class="process-step-num">2</div><div class="process-step-body"><div class="process-step-name">Strategy</div><div class="process-step-desc">We translate discovery findings into a clear brand positioning, personality, and visual direction.</div></div></div>
+            <div class="process-step"><div class="process-step-num">3</div><div class="process-step-body"><div class="process-step-name">Concept</div><div class="process-step-desc">Multiple distinct creative directions, presented with context and rationale.</div></div></div>
+            <div class="process-step"><div class="process-step-num">4</div><div class="process-step-body"><div class="process-step-name">Refinement</div><div class="process-step-desc">The chosen direction is refined based on structured feedback.</div></div></div>
+            <div class="process-step"><div class="process-step-num">5</div><div class="process-step-body"><div class="process-step-name">Delivery</div><div class="process-step-desc">Every file, in every format, with a complete guidelines document and a handoff session.</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SERVICE 02: LOGO DESIGN -->
+    <div class="service-detail-section">
+      <div class="service-detail-inner">
+        <div class="service-detail-sidebar">
+          <div class="service-num" style="font-size:11px;font-weight:600;letter-spacing:0.14em;color:var(--text-faint);margin-bottom:16px">02</div>
+          <div class="service-detail-title">Logo Design</div>
+          <div class="service-detail-sub">A focused logo engagement — concept exploration, structured refinement, and a final mark that works everywhere it needs to.</div>
+          <div class="service-detail-timeline">3–5 weeks</div>
+          <div style="margin-top:32px"><button class="btn-primary" onclick="navigate('contact')">Start a Project →</button></div>
+        </div>
+        <div>
+          <div style="margin-bottom:40px">
+            <div class="section-label">Deliverables</div>
+            <div class="service-deliverables">
+              <div class="deliverable-item"><div class="deliverable-icon"></div><div class="deliverable-text">3 initial concepts</div></div>
+              <div class="deliverable-item"><div class="deliverable-icon"></div><div class="deliverable-text">2 rounds of refinement</div></div>
+              <div class="deliverable-item"><div class="deliverable-icon"></div><div class="deliverable-text">Primary + secondary marks</div></div>
+              <div class="deliverable-item"><div class="deliverable-icon"></div><div class="deliverable-text">Colour + mono variants</div></div>
+              <div class="deliverable-item"><div class="deliverable-icon"></div><div class="deliverable-text">All format deliverables</div></div>
+              <div class="deliverable-item"><div class="deliverable-icon"></div><div class="deliverable-text">Basic usage guide</div></div>
+            </div>
+          </div>
+          <div class="section-label">Process</div>
+          <div class="process-steps">
+            <div class="process-step"><div class="process-step-num">1</div><div class="process-step-body"><div class="process-step-name">Brief</div><div class="process-step-desc">A thorough brief session — understanding what the mark needs to communicate and where it will live.</div></div></div>
+            <div class="process-step"><div class="process-step-num">2</div><div class="process-step-body"><div class="process-step-name">Exploration</div><div class="process-step-desc">Wide exploration of mark-making directions — forms, structures, and typographic approaches.</div></div></div>
+            <div class="process-step"><div class="process-step-num">3</div><div class="process-step-body"><div class="process-step-name">Presentation</div><div class="process-step-desc">Three distinct, fully-developed concepts presented with context and rationale.</div></div></div>
+            <div class="process-step"><div class="process-step-num">4</div><div class="process-step-body"><div class="process-step-name">Delivery</div><div class="process-step-desc">The final logo in every required format, with a usage guide covering correct application.</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SERVICE 03: PACKAGING -->
+    <div class="service-detail-section">
+      <div class="service-detail-inner">
+        <div class="service-detail-sidebar">
+          <div class="service-num" style="font-size:11px;font-weight:600;letter-spacing:0.14em;color:var(--text-faint);margin-bottom:16px">03</div>
+          <div class="service-detail-title">Packaging Design</div>
+          <div class="service-detail-sub">Structural and visual packaging design that translates brand identity into tactile form — built for shelf performance and production reality.</div>
+          <div class="service-detail-timeline">4–8 weeks</div>
+          <div style="margin-top:32px"><button class="btn-primary" onclick="navigate('contact')">Start a Project →</button></div>
+        </div>
+        <div>
+          <div style="margin-bottom:40px">
+            <div class="section-label">Deliverables</div>
+            <div class="service-deliverables">
+              <div class="deliverable-item"><div class="deliverable-icon"></div><div class="deliverable-text">Structural design + dieline</div></div>
+              <div class="deliverable-item"><div class="deliverable-icon"></div><div class="deliverable-text">Visual design application</div></div>
+              <div class="deliverable-item"><div class="deliverable-icon"></div><div class="deliverable-text">Print-ready artwork files</div></div>
+              <div class="deliverable-item"><div class="deliverable-icon"></div><div class="deliverable-text">Physical mockups (digital renders)</div></div>
+              <div class="deliverable-item"><div class="deliverable-icon"></div><div class="deliverable-text">Production specifications</div></div>
+              <div class="deliverable-item"><div class="deliverable-icon"></div><div class="deliverable-text">Supplier-ready files</div></div>
+            </div>
+          </div>
+          <div class="section-label">Process</div>
+          <div class="process-steps">
+            <div class="process-step"><div class="process-step-num">1</div><div class="process-step-body"><div class="process-step-name">Product Brief</div><div class="process-step-desc">Understanding the product, distribution, retail environment, and production constraints.</div></div></div>
+            <div class="process-step"><div class="process-step-num">2</div><div class="process-step-body"><div class="process-step-name">Structure</div><div class="process-step-desc">Structural design and dieline development — engineered for the production method and material.</div></div></div>
+            <div class="process-step"><div class="process-step-num">3</div><div class="process-step-body"><div class="process-step-name">Visual Design</div><div class="process-step-desc">Brand identity applied to the structure — typography, colour, hierarchy, and memorable moments.</div></div></div>
+            <div class="process-step"><div class="process-step-num">4</div><div class="process-step-body"><div class="process-step-name">Delivery</div><div class="process-step-desc">Print-ready artwork, production specifications, and digital mockups of the finished product.</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SERVICE 04: POSTER -->
+    <div class="service-detail-section">
+      <div class="service-detail-inner">
+        <div class="service-detail-sidebar">
+          <div class="service-num" style="font-size:11px;font-weight:600;letter-spacing:0.14em;color:var(--text-faint);margin-bottom:16px">04</div>
+          <div class="service-detail-title">Poster Design</div>
+          <div class="service-detail-sub">Editorial and commercial poster work with a strong compositional and typographic point of view — made to stop, hold, and communicate.</div>
+          <div class="service-detail-timeline">1–3 weeks</div>
+          <div style="margin-top:32px"><button class="btn-primary" onclick="navigate('contact')">Start a Project →</button></div>
+        </div>
+        <div>
+          <div style="margin-bottom:40px">
+            <div class="section-label">Deliverables</div>
+            <div class="service-deliverables">
+              <div class="deliverable-item"><div class="deliverable-icon"></div><div class="deliverable-text">Concept exploration</div></div>
+              <div class="deliverable-item"><div class="deliverable-icon"></div><div class="deliverable-text">Single poster or series</div></div>
+              <div class="deliverable-item"><div class="deliverable-icon"></div><div class="deliverable-text">Print-ready files (CMYK, bleed)</div></div>
+              <div class="deliverable-item"><div class="deliverable-icon"></div><div class="deliverable-text">Digital formats (RGB, web)</div></div>
+              <div class="deliverable-item"><div class="deliverable-icon"></div><div class="deliverable-text">Multiple size variants</div></div>
+            </div>
+          </div>
+          <div class="section-label">Process</div>
+          <div class="process-steps">
+            <div class="process-step"><div class="process-step-num">1</div><div class="process-step-body"><div class="process-step-name">Brief</div><div class="process-step-desc">Message, audience, format, and context — everything the poster needs to achieve, before anything is designed.</div></div></div>
+            <div class="process-step"><div class="process-step-num">2</div><div class="process-step-body"><div class="process-step-name">Concept</div><div class="process-step-desc">2–3 distinct compositional directions that each answer the brief from a different angle.</div></div></div>
+            <div class="process-step"><div class="process-step-num">3</div><div class="process-step-body"><div class="process-step-name">Refinement & Delivery</div><div class="process-step-desc">The chosen direction refined and delivered in all required formats — print and digital.</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="services-page-cta">
+      <h2>Ready to begin?<br><strong>Book a Discovery Call.</strong></h2>
+      <button class="btn-primary" onclick="navigate('contact')" style="font-size:14px;padding:16px 40px">Book a Discovery Call →</button>
+    </div>
+
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div><div class="footer-logo">ARTIF<span>E</span>X</div><div class="footer-tagline">Clarity through design.</div></div>
+          <div><div class="footer-col-label">Navigate</div><ul class="footer-links"><li><span onclick="navigate('home')">Home</span></li><li><span onclick="navigate('about')">About</span></li><li><span onclick="navigate('portfolio')">Portfolio</span></li><li><span onclick="navigate('contact')">Contact</span></li></ul></div>
+          <div><div class="footer-col-label">Contact</div><ul class="footer-links"><li><a href="mailto:artifexdesignagency@gmail.com">ArtifexDesignAgency@gmail.com</a></li><li><span>@Artifex_Design_Agency</span></li></ul></div>
+          <div><div class="footer-col-label">Social</div><ul class="footer-links"><li><a href="https://www.instagram.com/artifex_design_agency" target="_blank">Instagram</a></li><li><a href="https://www.behance.net/artifexdesign3" target="_blank">Behance</a></li></ul></div>
+        </div>
+        <div class="footer-bottom"><div class="footer-copy">© 2026 Artifex Design Studio.</div></div>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- ====== CONTACT PAGE ====== -->
+<div class="page" id="page-contact">
+  <div class="page-content">
+    <div class="contact-page-hero">
+      <div class="contact-page-inner">
+        <div class="section-label reveal" style="color:var(--accent)">Get in Touch</div>
+        <h1 class="contact-page-hero-title reveal">Start Your<br><strong>Project.</strong></h1>
+        <p class="contact-page-hero-sub reveal">Tell us about what you're building. A fully formed brief is great — but a rough idea is just as welcome.</p>
+
+        <div class="contact-grid">
+          <div class="contact-page-form-wrap reveal">
+            <div class="contact-form-inner-title">Send a Project Inquiry</div>
+            <div class="contact-form-inner-sub">We respond to every message within 24 hours.</div>
+            <div class="dark-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Name</label>
+                  <input type="text" class="form-input" placeholder="Your full name">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Company</label>
+                  <input type="text" class="form-input" placeholder="Company or brand name">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-input" placeholder="name@company.com">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Project Type</label>
+                <select class="form-select form-input">
+                  <option value="">Select a service</option>
+                  <option>Brand Identity</option>
+                  <option>Logo Design</option>
+                  <option>Packaging Design</option>
+                  <option>Poster Design</option>
+                  <option>Other / Not sure yet</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Budget Range</label>
+                <select class="form-select form-input">
+                  <option value="">Select a range</option>
+                  <option>$1,000 – $3,000</option>
+                  <option>$3,000 – $8,000</option>
+                  <option>$8,000 – $20,000</option>
+                  <option>$20,000+</option>
+                  <option>Let's discuss</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Message</label>
+                <textarea class="form-textarea" style="min-height:160px" placeholder="Tell us about your project, your goals, and your timeline…"></textarea>
+              </div>
+              <button class="form-submit" onclick="showToast('Project inquiry sent! Artifex will respond within 24 hours.')">Submit Inquiry →</button>
+            </div>
+          </div>
+
+          <div class="reveal reveal-delay-2">
+            <div class="section-label" style="color:var(--accent);margin-bottom:24px">Contact Information</div>
+            <div class="contact-info-items">
+              <div class="contact-info-item">
+                <div class="contact-info-label">Email</div>
+                <div class="contact-info-value"><a href="mailto:artifexdesignagency@gmail.com">ArtifexDesignAgency@gmail.com</a></div>
+              </div>
+              <div class="contact-info-item">
+                <div class="contact-info-label">Instagram</div>
+                <div class="contact-info-value"><a href="https://www.instagram.com/artifex_design_agency" target="_blank">@Artifex_Design_Agency</a></div>
+              </div>
+              <div class="contact-info-item">
+                <div class="contact-info-label">Phone</div>
+                <div class="contact-info-value">+374 98181818</div>
+                <div class="contact-info-value">+374 33222071</div>
+              </div>
+              <div class="contact-info-item">
+                <div class="contact-info-label">Behance</div>
+                <div class="contact-info-value"><a href="https://www.behance.net/artifexdesign3" target="_blank">Behance.Net/ArtifexDesign3</a></div>
+              </div>
+            </div>
+
+            <div class="booking-box">
+              <div class="booking-title">Book a Discovery Call</div>
+              <div class="booking-desc">30-minute video calls, available Monday–Friday. Select a time and Artifex will confirm within a few hours.</div>
+              <div class="booking-slots">
+                <div class="slot-btn" onclick="selectSlot(this)">Mon · 10:00</div>
+                <div class="slot-btn" onclick="selectSlot(this)">Mon · 14:00</div>
+                <div class="slot-btn" onclick="selectSlot(this)">Tue · 09:00</div>
+                <div class="slot-btn" onclick="selectSlot(this)">Tue · 15:00</div>
+                <div class="slot-btn" onclick="selectSlot(this)">Wed · 11:00</div>
+                <div class="slot-btn" onclick="selectSlot(this)">Wed · 16:00</div>
+                <div class="slot-btn" onclick="selectSlot(this)">Thu · 10:00</div>
+                <div class="slot-btn" onclick="selectSlot(this)">Fri · 13:00</div>
+              </div>
+              <button class="form-submit" style="background:var(--accent);color:#111;border:none" onclick="showToast('Discovery call request sent! A confirmation will arrive within 2 hours.')">Request Selected Time</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div><div class="footer-logo">ARTIF<span>E</span>X</div><div class="footer-tagline">Clarity through design.</div></div>
+          <div><div class="footer-col-label">Navigate</div><ul class="footer-links"><li><span onclick="navigate('home')">Home</span></li><li><span onclick="navigate('about')">About</span></li><li><span onclick="navigate('portfolio')">Portfolio</span></li><li><span onclick="navigate('services')">Services</span></li></ul></div>
+          <div><div class="footer-col-label">Contact</div><ul class="footer-links"><li><a href="mailto:artifexdesignagency@gmail.com">ArtifexDesignAgency@gmail.com</a></li><li><span>@Artifex_Design_Agency</span></li><li><span>+374 98181818</span><span>+374 33222071</span></li></ul></div>
+          <div><div class="footer-col-label">Social</div><ul class="footer-links"><li><a href="https://www.instagram.com/artifex_design_agency" target="_blank">Instagram</a></li><li><a href="https://www.behance.net/artifexdesign3" target="_blank">Behance</a></li></ul></div>
+        </div>
+        <div class="footer-bottom"><div class="footer-copy">© 2026 Artifex Design Studio.</div></div>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" style="position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(120%);background:var(--secondary);color:var(--primary);padding:14px 28px;border-radius:2px;font-size:13px;font-weight:500;z-index:1000;transition:transform 0.4s cubic-bezier(0.4,0,0.2,1);white-space:nowrap;max-width:90vw;text-align:center"></div>
+
+<script>
+// Restore theme
+const savedTheme = localStorage.getItem('theme');
+if (savedTheme) {
+  document.documentElement.setAttribute('data-theme', savedTheme);
+  document.getElementById('theme-icon').textContent = savedTheme === 'dark' ? '◑' : '◐';
+}
+
+// DATA — Real Projects
+const projects = [
+  {
+    id: 'logobook',
+    pinned: true,
+    title: 'Artifex Logobook',
+    category: 'Brand Identity',
+    summary: 'A curated collection of Artifex logo marks — demonstrating the studio\'s range, craft, and conceptual approach across 40+ identity projects.',
+    color: '#1a1a1a',
+    accent: '#FF9D00',
+    challenge: 'Communicate the full breadth of Artifex\'s logo design capability in a single, coherent visual artifact — without it feeling like a portfolio dump or a disconnected grid of unrelated marks.',
+    solution: 'A structured logobook organised by conceptual approach — geometric, typographic, illustrative, and abstract — giving each mark room to breathe while demonstrating the systematic thinking behind the collection. The publication itself became a designed object, not just a document.',
+    results: 'The Artifex Logobook became the studio\'s most-referenced new business document, directly contributing to inquiry growth of 40% in the quarter following its release.',
+    client: 'Artifex Studio',
+    year: '2026',
+    scope: 'Brand Identity · Publication',
+    mockups: 4
+  },
+  {
+    id: 'nero',
+    title: 'Nero',
+    category: 'Packaging Design',
+    summary: 'A minimalistic coffee brand packaging built around restraint, precision, and a rich monochromatic palette with a single golden accent.',
+    color: '#141414',
+    accent: '#C19C00',
+    challenge: 'The specialty coffee market is saturated with packaging that either leans into rustic craft aesthetics or clinical minimalism. Nero needed to carve out a position that felt genuinely premium — commanding attention on shelf without relying on excess.',
+    solution: 'A packaging system anchored entirely in restraint: near-black matte surfaces, a single gold accent used sparingly, and typography reduced to its most essential form. Every surface was treated as a design decision — even the absence of decoration communicates quality.',
+    results: 'Nero\'s packaging received immediate recognition from specialty retailers and coffee press alike. The design\'s restraint positioned the brand as a premium option distinct from both craft and clinical competitors, driving strong early interest from stockists.',
+    client: 'Portfolio Project',
+    year: '2026',
+    scope: 'Packaging',
+    behance: 'https://www.behance.net/gallery/249436539/Nero-coffee-packaging',
+    mockups: 6,
+    mockupImages:[
+      'images/Nero-10.jpg',
+      'images/Nero-07.jpg',
+      'images/Nero-09.jpg',
+      'images/Nero-11.jpg',
+      'images/Nero-12.jpg',
+      'images/Nero-13.jpg',
+    ],
+    heroImage: 'images/Nero-07.jpg',
+    thumbnailImage: 'images/Nero-07.jpg'
+  },
+  {
+    id: 'vixera',
+    title: 'Vixera',
+    category: 'Brand Identity',
+    summary: 'A bold logobook and brand identity for a gaming hardware distributor — built to compete with Razer and RedDragon with a sharper, more intentional visual language.',
+    color: '#0A0A0A',
+    accent: '#E91841',
+    challenge: 'Gaming hardware branding gravitates toward the same aggressive visual tropes — neon greens, angular shapes, and sensory overload. Vixera needed to stand out in a crowded category without abandoning the energy that gaming audiences expect.',
+    solution: 'A brand identity built on confident restraint: a near-black foundation, a single high-impact crimson, and a geometric mark system with sharp, deliberate angles. The logobook extended the identity across hardware, packaging, and digital surfaces — proving the system\'s versatility.',
+    results: 'The Vixera identity demonstrated that gaming hardware branding can be both distinctive and disciplined — a system strong enough to anchor a full product line while remaining immediately recognisable at any scale.',
+    client: 'Portfolio Project',
+    year: '2026',
+    scope: 'Brand Identity · Logo Design',
+    behance: 'https://www.behance.net/gallery/248603307/Vixera-branding-concept-(for-sale)',
+    mockups: 4,
+    mockupImages:[
+      'images/Vixera logobook-11.jpg',
+      'images/Vixera logobook-12.jpg',
+      'images/Vixera logobook-14.jpg',
+      'images/Vixera logobook-15.jpg'
+    ],
+    heroImage: 'images/Vixera logobook-01.jpg',
+    thumbnailImage: 'images/Vixera logobook-01.jpg',
+  },
+  {
+    id: 'audio',
+    title: 'Audio',
+    category: 'Brand Identity',
+    summary: 'A logobook for a music streaming application — a visual identity that captures the immersive, electric quality of music discovery.',
+    color: '#111111',
+    accent: '#6300FF',
+    challenge: 'Music app branding faces a dual challenge: it must feel alive and expressive enough to match the emotional experience of music, while remaining functional and clear across interface elements, marketing, and physical applications.',
+    solution: 'A mark system built around a deep electric violet — vibrant enough to carry emotion without being loud. The logotype was designed for digital-first legibility, with mark variations that adapt from app icon scale to large-format campaigns. The overall system prioritises rhythm and energy over decoration.',
+    results: 'The Audio identity system proved highly adaptable across all required contexts — from dark-mode UI applications to light print collateral — demonstrating that a music brand identity can hold its own against the category\'s dominant players.',
+    client: 'Portfolio Project',
+    year: '2026',
+    scope: 'Brand Identity · Logo Design',
+    behance: 'https://www.behance.net/gallery/246471391/audio',
+    mockups: 6,
+    mockupImages:[
+    'images/audio1.jpg',
+    'images/audio2.jpg',
+    'images/audio3.jpg',
+    'images/audio4.jpg',
+    'images/audio5.jpg',
+    'images/audio6.jpg',
+    ],
+    thumbnailImage: 'images/audio1.jpg',
+    heroImage: 'images/AudioHero.jpg',
+  },
+  {
+    id: 'corner',
+    title: 'Corner',
+    category: 'Packaging Design',
+    summary: 'A considered packaging system for a bookstore — bags, wraps, and boxes that treat the act of buying a book as a ritual worth designing for.',
+    color: '#241F21',
+    accent: '#A4E1BC',
+    challenge: 'Bookstore packaging is often an afterthought — generic bags with a logo applied. Corner needed packaging that reflected the care and intention of independent bookselling, turning every purchase into a small, designed moment.',
+    solution: 'A packaging system anchored in a deep charcoal and warm neutral palette, with a fresh mint-green accent that references the unexpected pleasure of a great find. Typography is editorial and unhurried, and the structural design invites reuse — bags worth keeping, boxes worth saving.',
+    results: 'Corner\'s packaging elevated the entire retail experience, giving customers a reason to share their purchases before they\'d even opened the book. The system reinforced the store\'s identity as a place that cares about every detail.',
+    client: 'Portfolio Project',
+    year: '2026',
+    scope: 'Packaging Design',
+    behance: 'https://www.behance.net/gallery/245737657/corner-bookstore',
+    mockups: 4,
+    mockupImages:[
+      'images/corner1.jpg',
+      'images/corner2.jpg',
+      'images/corner3.jpg',
+      'images/corner4.jpg',
+    ],
+    heroImage: 'images/cornerHero.jpg',
+    thumbnailImage: 'images/cornerThumbnail.jpg',
+  },
+  {
+    id: 'mooa',
+    title: 'MOOA',
+    category: 'Packaging Design',
+    summary: 'A fresh and considered packaging identity for a dairy brand — covering milks, flavoured milks, yogurts, and cheese across a cohesive product family.',
+    color: '#171918',
+    accent: '#76B0D3',
+    challenge: 'Dairy packaging is dominated by either supermarket-generic designs or overworked farmhouse aesthetics. MOOA needed to occupy the space in between: honest, approachable, and contemporary — without feeling clinical or cold.',
+    solution: 'A packaging family built on a cream-white base that references the product itself, with a calm sky-blue accent that communicates freshness and trust. The typographic system uses gentle weight contrast to differentiate product variants while maintaining a unified family feel across all SKUs.',
+    results: 'The MOOA system demonstrated that dairy packaging can be both commercially accessible and genuinely well-designed — a family system with enough personality to stand out and enough clarity to communicate at shelf speed.',
+    client: 'Portfolio Project',
+    year: '2026',
+    scope: 'Packaging Design',
+    behance: 'https://www.behance.net/gallery/251677179/Mooa-Milk-Packaging',
+    mockups: 4,
+    mockupImages:[
+    'images/mooa2.jpg',
+    'images/mooa3.jpg',
+    'images/mooa4.jpg',
+    'images/mooa5.jpg',
+    ],
+    heroImage: 'images/mooa1.jpg',
+    thumbnailImage: 'images/mooa1.jpg',
+  },
+  {
+    id: 'struct',
+    title: 'Struct',
+    category: 'Brand Identity',
+    summary: 'A comprehensive brand identity for a construction company — built on strength, precision, and a palette that communicates reliability without resorting to construction clichés.',
+    color: '#000000',
+    accent: '#C3E1EA',
+    challenge: 'Construction company branding defaults to hard angles, yellow-and-black colour schemes, and imagery of machinery. Struct needed an identity that reflected the precision and quality of modern construction — professional enough to win large tenders, distinctive enough to be remembered.',
+    solution: 'A bold identity built on pure black and white as its foundation, with a calm powder-blue accent that introduces a sense of precision and modernity rarely seen in the category. The geometric mark system references architectural blueprints and structural grids — precise, purposeful, and immediately credible.',
+    results: 'The Struct identity positioned the company as a modern, premium construction partner — distinct from the visual noise of the category. The brand system performed equally well across site signage, tender documents, and digital channels.',
+    client: 'Portfolio Project',
+    year: '2026',
+    scope: 'Brand Identity',
+    behance: 'https://www.behance.net/gallery/248002529/StructConstruction-brand-identity',
+    mockups: 6,
+    mockupImages:[
+      'images/Struct1.jpg',
+      'images/Struct2.jpg',
+      'images/Struct3.jpg',
+      'images/Struct4.jpg',
+      'images/Struct5.jpg',
+      'images/Struct6.jpg',
+    ],
+    heroImage: 'images/Struct1.jpg',
+    thumbnailImage: 'images/Struct1.jpg',
+  },
+  {
+    id: 'fiberx',
+    title: 'FiberX',
+    category: 'Brand Identity',
+    summary: 'A minimalistic logobook for a wifi provider — a mark system that communicates speed, reliability, and transparency in a category often defined by confusing visuals.',
+    color: '#111111',
+    accent: '#270DE3',
+    challenge: 'Telecommunications and internet provider branding typically communicates through abstract wave patterns and generic connectivity metaphors. FiberX needed a mark that felt genuinely modern — clear, trustworthy, and fast-reading at every scale.',
+    solution: 'A logo system anchored in a deep electric blue — confident and tech-forward without feeling corporate. The mark itself abstracts the concept of signal and transmission into a precise geometric form that works from favicon to billboard. The overall system is built for digital-first deployment.',
+    results: 'The FiberX logobook demonstrated that a connectivity brand can lead with clarity rather than visual complexity — a system that communicates speed and trust in a single, scalable mark.',
+    client: 'Portfolio Project',
+    year: '2026',
+    scope: 'Brand Identity · Logo Design',
+    behance: 'https://www.behance.net/gallery/251199939/Fiberx-Next-Generation-Internet-Provider-Branding',
+    mockups: 4,
+    mockupImages:[
+    'images/fiberx1.jpg',
+    'images/fiberx2.jpg',
+    'images/fiberx3.jpg',
+    'images/fiberx4.jpg',
+    ],
+    heroImage: 'images/fiberxThumbnail.jpg',
+    thumbnailImage: 'images/fiberxThumbnail.jpg',
+  }
+];
+
+// Card colors derived from each project's palette
+const cardColors = [
+  {bg:'#1a1a1a', accent:'#FF9D00', label:'ARTIFEX'},
+  {bg:'#141414', accent:'#C19C00', label:'NERO'},
+  {bg:'#0A0A0A', accent:'#E91841', label:'VIXERA'},
+  {bg:'#111111', accent:'#6300FF', label:'AUDIO'},
+  {bg:'#241F21', accent:'#A4E1BC', label:'CORNER'},
+  {bg:'#171918', accent:'#76B0D3', label:'MOOA'},
+  {bg:'#000000', accent:'#C3E1EA', label:'STRUCT'},
+  {bg:'#111111', accent:'#270DE3', label:'FIBERX'}
+];
+
+function makeProjectVisual(idx, height='100%', useThumb=false) {
+  const p = projects[idx];
+  const c = cardColors[idx % cardColors.length];
+  const imgSrc = useThumb ? p.thumbnailImage : p.heroImage;
+
+  if (imgSrc) {
+    return `<div style="width:100%;height:${height};overflow:hidden;position:relative;">
+      <img src="${imgSrc}" alt="${p.title}" style="width:100%;height:100%;object-fit:cover;display:block;">
+    </div>`;
+  }
+
+  // fallback placeholder
+  return `<div style="width:100%;height:${height};background:${c.bg};display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden">
+    <div style="position:absolute;inset:0;background:radial-gradient(circle at 70% 30%,${c.accent}22 0%,transparent 65%)"></div>
+    <div style="position:absolute;bottom:20px;left:20px;right:20px">
+      <div style="font-size:10px;font-weight:700;letter-spacing:0.16em;color:${c.accent};margin-bottom:6px;text-transform:uppercase">${p.category}</div>
+      <div style="font-size:clamp(18px,3vw,28px);font-weight:700;color:#fff;letter-spacing:-0.02em">${c.label}</div>
+    </div>
+    <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:120px;height:120px;border:1px solid ${c.accent}22;border-radius:50%"></div>
+    <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:80px;height:80px;border:1px solid ${c.accent}44;border-radius:50%"></div>
+  </div>`;
+}
+
+function makeMockupGrid(idx) {
+  const p = projects[idx];
+  const c = cardColors[idx % cardColors.length];
+  const count = p.mockups || 4;
+  let html = '';
+  const labels = ['Primary Application','Secondary Application','Colour Variants','Scale Study','Material Study','Detail View'];
+  for (let i = 0; i < count; i++) {
+    const imgSrc = p.mockupImages && p.mockupImages[i];
+    if (imgSrc) {
+      html += `<div class="mockup-placeholder" style="aspect-ratio:4/3;overflow:hidden;border-radius:4px;">
+        <img src="${imgSrc}" alt="${p.title} mockup ${i+1}" style="width:100%;height:100%;object-fit:cover;display:block;">
+      </div>`;
+    } else {
+      // fallback placeholder if no image provided
+      html += `<div class="mockup-placeholder" style="aspect-ratio:4/3;background:${c.bg};position:relative;overflow:hidden;">
+        <div style="position:absolute;inset:0;background:radial-gradient(circle at ${30+i*15}% ${20+i*10}%,${c.accent}18 0%,transparent 55%)"></div>
+        <div style="position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:8px">
+          <div style="font-size:10px;font-weight:700;letter-spacing:0.14em;color:${c.accent};text-transform:uppercase">${String(i+1).padStart(2,'0')}</div>
+          <div style="font-size:11px;font-weight:500;color:rgba(255,255,255,0.35);letter-spacing:0.06em">${labels[i] || 'Mockup 0'+(i+1)}</div>
+        </div>
+      </div>`;
+    }
+  }
+  return html;
+}
+
+// BUILD HOME PORTFOLIO GRID
+function buildHomeGrid() {
+  const grid = document.getElementById('home-portfolio-grid');
+  if (!grid) return;
+  let html = '';
+  
+  // Pinned
+  html += `<div class="p-card p-card-pinned reveal" onclick="openProjectFromHome(0)" style="cursor:pointer">
+    <div class="pin-badge">✦ Pinned</div>
+    <div class="p-img" style="height:320px">${makeProjectVisual(0,'100%', true)}</div>
+    <div class="p-overlay"><div class="p-overlay-cat">${projects[0].category}</div><div class="p-overlay-title">${projects[0].title}</div><div class="p-overlay-desc">${projects[0].summary.substring(0,80)}…</div></div>
+    <div class="p-meta"><div class="p-meta-cat">${projects[0].category}</div><div class="p-meta-title">${projects[0].title}</div></div>
+  </div>`;
+  
+  const spans = ['p-card-span-8','p-card-span-4','p-card-span-4','p-card-span-4','p-card-span-4','p-card-span-6','p-card-span-6'];
+  for (let i = 1; i < projects.length; i++) {
+    html += `<div class="p-card ${spans[i-1] || 'p-card-span-4'} reveal reveal-delay-${(i%4)+1}" onclick="openProjectFromHome(${i})" style="cursor:pointer">
+      <div class="p-img">${makeProjectVisual(i,'100%', true)}</div>
+      <div class="p-overlay"><div class="p-overlay-cat">${projects[i].category}</div><div class="p-overlay-title">${projects[i].title}</div><div class="p-overlay-desc">${projects[i].summary.substring(0,75)}…</div></div>
+      <div class="p-meta"><div class="p-meta-cat">${projects[i].category}</div><div class="p-meta-title">${projects[i].title}</div></div>
+    </div>`;
+  }
+  grid.innerHTML = html;
+}
+
+// Clicking a project from Home navigates to Portfolio page then opens the project
+function openProjectFromHome(idx) {
+  navigate('portfolio');
+  // Small delay to let portfolio page render before opening project
+  setTimeout(() => openProject(idx), 50);
+}
+
+// BUILD MASONRY
+let currentFilter = 'all';
+function buildMasonry(filter) {
+  const grid = document.getElementById('masonry-grid');
+  if (!grid) return;
+  const filtered = filter === 'all' ? projects : projects.filter(p => p.category === filter);
+  const heights = ['260px','320px','280px','300px','240px','340px','270px','290px'];
+  let html = '';
+  filtered.forEach((p, i) => {
+    const idx = projects.indexOf(p);
+    const isPinned = p.pinned;
+    html += `<div class="masonry-item reveal" onclick="openProject(${idx})" data-category="${p.category}" style="cursor:pointer">
+      ${isPinned ? '<div class="pin-badge" style="position:absolute;top:12px;left:12px;z-index:3">✦ Pinned</div>' : ''}
+      <div class="masonry-img-placeholder" style="height:${heights[i%heights.length]}">${makeProjectVisual(idx,'100%', true)}</div>
+      <div class="p-overlay"><div class="p-overlay-cat">${p.category}</div><div class="p-overlay-title">${p.title}</div><div class="p-overlay-desc">${p.summary.substring(0,80)}…</div></div>
+      <div class="p-meta"><div class="p-meta-cat">${p.category}</div><div class="p-meta-title">${p.title}</div></div>
+    </div>`;
+  });
+  grid.innerHTML = html;
+  setTimeout(initReveal, 50);
+}
+
+function filterPortfolio(filter, btn) {
+  currentFilter = filter;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  buildMasonry(filter);
+}
+
+// OPEN PROJECT DETAIL
+function openProject(idx) {
+  const p = projects[idx];
+  document.getElementById('detail-cat').textContent = p.category;
+  document.getElementById('detail-title').textContent = p.title;
+  document.getElementById('detail-summary').textContent = p.summary;
+  document.getElementById('detail-challenge').textContent = p.challenge;
+  document.getElementById('detail-solution').textContent = p.solution;
+  document.getElementById('detail-results').textContent = p.results;
+  const behanceBtn = document.getElementById('detail-behance');
+  if (p.behance) {
+   behanceBtn.style.display = 'inline-flex';
+    behanceBtn.href = p.behance;
+  } else {
+    behanceBtn.style.display = 'none';
+  }
+  document.getElementById('project-hero-img').innerHTML = makeProjectVisual(idx, '100%');
+  document.getElementById('detail-mockups').innerHTML = makeMockupGrid(idx);
+  document.getElementById('detail-meta').innerHTML = `
+    <div class="project-meta-item"><div class="project-meta-label">Client</div><div class="project-meta-value">${p.client}</div></div>
+    <div class="project-meta-item"><div class="project-meta-label">Year</div><div class="project-meta-value">${p.year}</div></div>
+    <div class="project-meta-item"><div class="project-meta-label">Scope</div><div class="project-meta-value">${p.scope}</div></div>
+  `;
+  document.getElementById('portfolio-list-view').style.display = 'none';
+  const dv = document.getElementById('project-detail-view');
+  dv.classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function closeProject() {
+  document.getElementById('project-detail-view').classList.remove('active');
+  document.getElementById('portfolio-list-view').style.display = 'block';
+  window.scrollTo(0,0);
+}
+
+// NAVIGATION
+let currentPage = 'home';
+function navigate(page, pushState=true) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(l => {
+    l.classList.toggle('active', l.dataset.page === page);
+  });
+  currentPage = page;
+  window.scrollTo(0,0);
+  if (page === 'portfolio') {
+    document.getElementById('project-detail-view').classList.remove('active');
+    document.getElementById('portfolio-list-view').style.display = 'block';
+    buildMasonry(currentFilter);
+  }
+  if (page === 'home') buildHomeGrid();
+  setTimeout(initReveal, 100);
+
+  // push to browser history
+  if (pushState) {
+    history.pushState({ page }, '', '#' + page);
+  }
+}
+
+// THEME
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  const newTheme = isDark ? 'light' : 'dark';
+  html.setAttribute('data-theme', newTheme);
+  document.getElementById('theme-icon').textContent = isDark ? '◐' : '◑';
+  localStorage.setItem('theme', newTheme);
+}
+
+// MOBILE MENU
+function toggleMobile() {
+  document.getElementById('mobile-menu').classList.toggle('open');
+}
+
+// FAQ
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// SLOT SELECTION
+function selectSlot(btn) {
+  document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+// TOAST
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.transform = 'translateX(-50%) translateY(0)';
+  setTimeout(() => { t.style.transform = 'translateX(-50%) translateY(120%)'; }, 4000);
+}
+
+// SCROLL REVEAL
+function initReveal() {
+  const els = document.querySelectorAll('.page.active .reveal:not(.visible)');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); } });
+  }, {threshold:0.1});
+  els.forEach(el => obs.observe(el));
+}
+
+// INIT
+buildMasonry('all');
+const initialPage = location.hash.replace('#', '') || 'home';
+const validPages = ['home', 'about', 'portfolio', 'services', 'contact'];
+navigate(validPages.includes(initialPage) ? initialPage : 'home', false);
+setTimeout(initReveal, 200);
+
+// Close mobile on outside click
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('nav') && !e.target.closest('#mobile-menu')) {
+    document.getElementById('mobile-menu').classList.remove('open');
+  }
+});
+
+window.addEventListener('popstate', function(e) {
+  const page = e.state ? e.state.page : 'home';
+  navigate(page, false); // false = don't push again, just navigate
+});
+</script>
+</body>
+</html>
